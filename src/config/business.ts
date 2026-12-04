@@ -5,8 +5,14 @@ export const BUSINESS_CONFIG = {
   whatsappNumber: "584166713911",
   displayPhone: "0416-6713911",
   instagram: "@licoreriarizzo",
+  instagramUrl: "https://instagram.com/licoreriarizzo",
   email: "licoreriarizzo@gmail.com",
-  defaultWhatsAppGreeting: "Hola, me interesa hacer un pedido al mayor.",
+  city: "Trujillo",
+  address: "9H97+2RM, Trujillo 3150, Trujillo",
+  hours: "9:00 a.m. a 6:30 p.m.",
+  deliverySummary: "Despacho directo en tienda y servicio delivery en Trujillo.",
+  paymentMethods: ["Efectivo", "Transferencia", "Divisas", "Pago Móvil", "Cashea"],
+  defaultWhatsAppGreeting: "Hola, me interesa consultar precios y hacer un pedido al mayor.",
 } as const;
 
 export const ASSISTANT_BUSINESS_RULES = {
@@ -20,4 +26,13 @@ export function buildDirectWhatsAppUrl(message: string): string {
   return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     message
   )}`;
+}
+
+export function buildTaggedWhatsAppUrl(
+  tag: "PEDIDO WEB" | "CONSULTA DE PRECIO" | "DISPONIBILIDAD" | "ATENCION",
+  body: string
+): string {
+  return buildDirectWhatsAppUrl(
+    `*[${tag} — ${BUSINESS_CONFIG.name.toUpperCase()}]*\n\n${body}`
+  );
 }

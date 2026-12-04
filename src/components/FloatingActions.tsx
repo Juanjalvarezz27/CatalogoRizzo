@@ -26,13 +26,11 @@ export default function FloatingActions() {
             <button
               type="button"
               onClick={handleOpen}
+              title="Asistente Rizzo"
               aria-label="Abrir asistente virtual de ventas"
-              className="fixed bottom-24 right-6 z-[999] flex animate-fade-in-up items-center gap-2 rounded-full bg-night-900 px-3.5 py-3 text-gold-400 shadow-lg shadow-black/50 ring-1 ring-gold-400/50 transition-transform duration-300 hover:-translate-y-1 hover:bg-night-800 hover:ring-gold-400 sm:bottom-26 sm:right-8"
+              className="fixed bottom-24 right-6 z-[999] flex h-14 w-14 animate-fade-in-up items-center justify-center rounded-full bg-[#18181b] text-gold-400 shadow-[0_10px_28px_-4px_rgba(0,0,0,0.9)] ring-1 ring-gold-400/50 transition-all duration-300 hover:-translate-y-1.5 hover:scale-105 hover:bg-[#222227] hover:text-gold-300 hover:ring-gold-400 focus:outline-none sm:bottom-26 sm:right-8"
             >
-              <Bot className="h-6 w-6 shrink-0" />
-              <span className="hidden font-montserrat text-xs font-bold tracking-wide text-white sm:inline">
-                Cotizar
-              </span>
+              <Bot className="h-6 w-6 shrink-0" strokeWidth={2} />
             </button>
           )}
           <FloatingWhatsApp />

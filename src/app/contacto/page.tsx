@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Link from "next/link";
-import { ChevronRight, ArrowLeft, Mail } from "lucide-react";
+import { ChevronRight, ArrowLeft, Mail, MapPin, Clock, Truck, CreditCard } from "lucide-react";
 import Image from "next/image";
 import { BUSINESS_CONFIG, buildDirectWhatsAppUrl } from "@/config/business";
 
@@ -131,6 +131,57 @@ export default function ContactPage() {
                 </div>
               </div>
             </a>
+          </div>
+
+          {/* ── Información Operativa (Trujillo) ─────── */}
+          <div className="mt-6 grid w-full max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl bg-night-950/80 p-5 ring-1 ring-white/10">
+              <div className="mb-2 flex items-center gap-2 text-gold-400">
+                <MapPin className="h-4 w-4 shrink-0" />
+                <span className="font-montserrat text-xs font-bold uppercase tracking-wider">
+                  Dirección
+                </span>
+              </div>
+              <p className="font-poppins text-xs leading-relaxed text-white/80">
+                {BUSINESS_CONFIG.address}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-night-950/80 p-5 ring-1 ring-white/10">
+              <div className="mb-2 flex items-center gap-2 text-gold-400">
+                <Clock className="h-4 w-4 shrink-0" />
+                <span className="font-montserrat text-xs font-bold uppercase tracking-wider">
+                  Horario
+                </span>
+              </div>
+              <p className="font-poppins text-xs leading-relaxed text-white/80">
+                {BUSINESS_CONFIG.hours}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-night-950/80 p-5 ring-1 ring-white/10">
+              <div className="mb-2 flex items-center gap-2 text-gold-400">
+                <Truck className="h-4 w-4 shrink-0" />
+                <span className="font-montserrat text-xs font-bold uppercase tracking-wider">
+                  Despacho
+                </span>
+              </div>
+              <p className="font-poppins text-xs leading-relaxed text-white/80">
+                {BUSINESS_CONFIG.deliverySummary}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-night-950/80 p-5 ring-1 ring-white/10">
+              <div className="mb-2 flex items-center gap-2 text-gold-400">
+                <CreditCard className="h-4 w-4 shrink-0" />
+                <span className="font-montserrat text-xs font-bold uppercase tracking-wider">
+                  Métodos de Pago
+                </span>
+              </div>
+              <p className="font-poppins text-xs leading-relaxed text-white/80">
+                {BUSINESS_CONFIG.paymentMethods.join(" · ")}
+              </p>
+            </div>
           </div>
 
           {/* ── Volver al catálogo ────────────────────── */}

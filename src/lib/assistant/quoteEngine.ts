@@ -1,8 +1,12 @@
 // Motor determinista de cálculo de cotizaciones y generación de enlace WhatsApp.
 
-import { ASSISTANT_BUSINESS_RULES, buildDirectWhatsAppUrl } from "@/config/business";
+import {
+  ASSISTANT_BUSINESS_RULES,
+  BUSINESS_CONFIG,
+  buildTaggedWhatsAppUrl,
+} from "@/config/business";
 import { getAssistantCatalog } from "./catalogAdapter";
-import type { QuoteLineItem, QuoteSummary, SaleMode } from "./types";
+import type { QuoteLineItem, QuotePreferences, QuoteSummary, SaleMode } from "./types";
 
 export interface CartDraftItem {
   itemId: string;
@@ -22,7 +26,21 @@ export function formatUsd(amount: number): string {
   return `$${amount.toFixed(2)}`;
 }
 
-export function buildQuoteSummary(draftItems: CartDraftItem[]): QuoteSummary {
+/** Normaliza nombres en mayúsculas del catálogo a Title Case preservando unidades en litros. */
+export function formatProductTitle(str: string): string {
+  return str
+    .toLowerCase()
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ")
+    .replace(/(\d)l\b/gi, "$1L");
+}
+
+export function buildQuoteSummary(
+  draftItems: CartDraftItem[],
+  prefs?: QuotePreferences
+): QuoteSummary {
   const { itemsById } = getAssistantCatalog();
   const lines: QuoteLineItem[] = [];
   let totalCents = 0;
@@ -54,7 +72,7 @@ export function buildQuoteSummary(draftItems: CartDraftItem[]): QuoteSummary {
   }
 
   const totalUsd = fromCents(totalCents);
-  const whatsappUrl = buildQuoteWhatsAppUrl(lines, totalUsd);
+  const whatsappUrl = buildQuoteWhatsAppUrl(lines, totalUsd, prefs);
 
   return {
     lines,
@@ -64,11 +82,11 @@ export function buildQuoteSummary(draftItems: CartDraftItem[]): QuoteSummary {
   };
 }
 
-export function buildQuoteWhatsAppUrl(lines: QuoteLineItem[], totalUsd: number): string {
-  if (lines.length === 0) {
-    return buildDirectWhatsAppUrl("Hola Licorería Rizzo, quiero consultar precios y hacer un pedido.");
-  }
-
+export function buildQuoteBodyLines(
+  lines: QuoteLineItem[],
+  totalUsd: number,
+  prefs?: QuotePreferences
+): string[] {
   const detailLines = lines.map((line, index) => {
     const modeLabel =
       line.mode === "caja"
@@ -80,16 +98,58 @@ export function buildQuoteWhatsAppUrl(lines: QuoteLineItem[], totalUsd: number):
     return `${index + 1}. ${line.quantity} x ${line.descripcion} [${modeLabel}] — ${formatUsd(line.unitPrice)} c/u = *${formatUsd(line.subtotal)}*`;
   });
 
-  const message = [
-    "Hola *Licorería Rizzo*, armé esta cotización desde su Asistente Web:",
-    "",
+  const prefLines: string[] = [];
+  if (prefs?.deliveryMethod) {
+    prefLines.push(
+      `*Entrega:* ${
+        prefs.deliveryMethod === "delivery"
+          ? `Delivery (${BUSINESS_CONFIG.city})`
+          : `Retiro en tienda (${BUSINESS_CONFIG.address})`
+      }`
+    );
+  }
+  if (prefs?.paymentMethod) {
+    prefLines.push(`*Método de pago:* ${prefs.paymentMethod}`);
+  }
+
+  return [
     ...detailLines,
     "",
     `*Total estimado:* ${formatUsd(totalUsd)} USD`,
+    ...(prefLines.length > 0 ? prefLines : []),
     `_${ASSISTANT_BUSINESS_RULES.exchangeNote}_`,
+  ];
+}
+
+export function buildPlainTextQuote(
+  summary: QuoteSummary,
+  prefs?: QuotePreferences
+): string {
+  const body = buildQuoteBodyLines(summary.lines, summary.totalUsd, prefs)
+    .map((line) => line.replace(/[*_]/g, ""))
+    .join("\n");
+  return `Cotización ${BUSINESS_CONFIG.name} (${BUSINESS_CONFIG.city}):\n\n${body}`;
+}
+
+export function buildQuoteWhatsAppUrl(
+  lines: QuoteLineItem[],
+  totalUsd: number,
+  prefs?: QuotePreferences
+): string {
+  if (lines.length === 0) {
+    return buildTaggedWhatsAppUrl(
+      "CONSULTA DE PRECIO",
+      "Hola, vengo del catálogo web y quiero consultar precios al mayor."
+    );
+  }
+
+  const message = [
+    `Hola *${BUSINESS_CONFIG.name}*, armé este pedido desde el Catálogo Web:`,
     "",
-    "Quedo atento para confirmar disponibilidad, pago y entrega.",
+    ...buildQuoteBodyLines(lines, totalUsd, prefs),
+    "",
+    "Quedo atento para confirmar disponibilidad y despacho.",
   ].join("\n");
 
-  return buildDirectWhatsAppUrl(message);
+  return buildTaggedWhatsAppUrl("PEDIDO WEB", message);
 }

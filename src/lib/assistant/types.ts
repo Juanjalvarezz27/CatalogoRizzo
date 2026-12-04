@@ -32,9 +32,24 @@ export interface AssistantItem {
   normalizedText: string;
   tokens: string[];
   normalizedCategory: string;
+  productId?: number;
+  imagenUrl?: string;
 }
 
 export type SaleMode = "caja" | "unidad";
+export type DeliveryMethod = "tienda" | "delivery";
+
+export interface QuotePreferences {
+  deliveryMethod?: DeliveryMethod;
+  paymentMethod?: string;
+}
+
+export interface ConversationContext {
+  lastProducts: AssistantItem[];
+  lastCategory?: string;
+  lastCategoryOffset?: number;
+  lastMode?: SaleMode;
+}
 
 export interface SuggestedProductAction {
   item: AssistantItem;

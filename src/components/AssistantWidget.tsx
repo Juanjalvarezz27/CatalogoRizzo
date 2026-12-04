@@ -3,16 +3,49 @@
 import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { ExternalLink, RotateCcw, Send, ShoppingBag, Sparkles, X } from "lucide-react";
+import { ExternalLink, RotateCcw, ArrowUp, ShoppingBag, X } from "lucide-react";
 import { createWelcomeMessage, processAssistantMessage } from "@/lib/assistant/engine";
-import { buildQuoteSummary, formatUsd, type CartDraftItem } from "@/lib/assistant/quoteEngine";
-import type { AssistantItem, ChatMessage, QuickChip, SaleMode } from "@/lib/assistant/types";
+import { buildQuoteSummary, formatProductTitle, formatUsd, type CartDraftItem } from "@/lib/assistant/quoteEngine";
+import type {
+  AssistantItem,
+  ChatMessage,
+  ConversationContext,
+  QuickChip,
+  QuotePreferences,
+  SaleMode,
+} from "@/lib/assistant/types";
+import { BUSINESS_CONFIG } from "@/config/business";
 import AssistantProductCard from "./AssistantProductCard";
 import AssistantQuoteCard from "./AssistantQuoteCard";
 
 const STORAGE_MESSAGES_KEY = "rizzo_assistant_messages_v1";
 const STORAGE_CART_KEY = "rizzo_assistant_cart_v1";
+const STORAGE_CONTEXT_KEY = "rizzo_assistant_context_v1";
+const STORAGE_PREFS_KEY = "rizzo_assistant_prefs_v1";
 const emptySubscribe = () => () => {};
+
+function readStoredContext(): ConversationContext {
+  try {
+    const saved = sessionStorage.getItem(STORAGE_CONTEXT_KEY);
+    if (!saved) return { lastProducts: [] };
+    const parsed = JSON.parse(saved) as ConversationContext;
+    return parsed && Array.isArray(parsed.lastProducts) ? parsed : { lastProducts: [] };
+  } catch {
+    return { lastProducts: [] };
+  }
+}
+
+function readStoredPrefs(): QuotePreferences {
+  try {
+    const saved = sessionStorage.getItem(STORAGE_PREFS_KEY);
+    if (!saved) {
+      return { deliveryMethod: "tienda", paymentMethod: BUSINESS_CONFIG.paymentMethods[0] };
+    }
+    return JSON.parse(saved) as QuotePreferences;
+  } catch {
+    return { deliveryMethod: "tienda", paymentMethod: BUSINESS_CONFIG.paymentMethods[0] };
+  }
+}
 
 function readStoredCart(): CartDraftItem[] {
   try {
@@ -109,6 +142,8 @@ function AssistantPanel({
   onClose: () => void;
 }) {
   const [cart, setCart] = useState<CartDraftItem[]>(readStoredCart);
+  const [context, setContext] = useState<ConversationContext>(readStoredContext);
+  const [quotePrefs, setQuotePrefs] = useState<QuotePreferences>(readStoredPrefs);
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     readStoredMessages(readStoredCart().length > 0)
   );
@@ -123,10 +158,12 @@ function AssistantPanel({
     try {
       sessionStorage.setItem(STORAGE_MESSAGES_KEY, JSON.stringify(messages.slice(-30)));
       sessionStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+      sessionStorage.setItem(STORAGE_CONTEXT_KEY, JSON.stringify(context));
+      sessionStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(quotePrefs));
     } catch {
       // Ignora límite de cuota de sessionStorage.
     }
-  }, [messages, cart]);
+  }, [messages, cart, context, quotePrefs]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -139,7 +176,7 @@ function AssistantPanel({
     };
   }, []);
 
-  const liveSummary = useMemo(() => buildQuoteSummary(cart), [cart]);
+  const liveSummary = useMemo(() => buildQuoteSummary(cart, quotePrefs), [cart, quotePrefs]);
 
   const activeChips: QuickChip[] = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i--) {
@@ -172,12 +209,13 @@ function AssistantPanel({
     setInput("");
     setIsTyping(true);
 
-    const result = processAssistantMessage(clean, cart);
+    const result = processAssistantMessage(clean, cart, context);
     const delayMs = computeTypingDelay(result.botMessage);
 
     if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
     typingTimerRef.current = setTimeout(() => {
       setCart(result.updatedCart);
+      setContext(result.updatedContext);
       setMessages((prev) => [...prev, result.botMessage]);
       setIsTyping(false);
     }, delayMs);
@@ -197,7 +235,7 @@ function AssistantPanel({
     }
 
     setCart(nextCart);
-    const updatedSummary = buildQuoteSummary(nextCart);
+    const updatedSummary = buildQuoteSummary(nextCart, quotePrefs);
     const modeLabel =
       effectiveMode === "caja" ? `caja (x${item.cantidadCaja})` : "unidad";
 
@@ -205,13 +243,14 @@ function AssistantPanel({
       id: `bot-add-${Date.now()}`,
       sender: "bot",
       timestamp: Date.now(),
-      text: `Agregué *${quantity} x ${item.descripcion}* (${modeLabel}). Tu total actual es *${formatUsd(
+      text: `Agregué *${quantity} x ${formatProductTitle(item.descripcion)}* (${modeLabel}). Tu total actual es *${formatUsd(
         updatedSummary.totalUsd
       )}*.`,
       quoteSummary: updatedSummary,
       chips: [
         { label: "Seguir viendo categorías", query: "Ver categorías" },
         { label: "Ver resumen y enviar", query: "Ver resumen de mi pedido" },
+        { label: "Horarios y pagos", query: "Horarios y pagos" },
         { label: "Vaciar pedido", query: "Vaciar pedido" },
       ],
     };
@@ -244,7 +283,7 @@ function AssistantPanel({
       return;
     }
 
-    const updatedSummary = buildQuoteSummary(nextCart);
+    const updatedSummary = buildQuoteSummary(nextCart, quotePrefs);
     setMessages((prev) => [
       ...prev,
       {
@@ -261,10 +300,12 @@ function AssistantPanel({
     if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
     setIsTyping(false);
     setCart([]);
+    setContext({ lastProducts: [] });
     setMessages([createWelcomeMessage(false)]);
     try {
       sessionStorage.removeItem(STORAGE_MESSAGES_KEY);
       sessionStorage.removeItem(STORAGE_CART_KEY);
+      sessionStorage.removeItem(STORAGE_CONTEXT_KEY);
     } catch {
       // Ignora error en modo privado.
     }
@@ -277,16 +318,19 @@ function AssistantPanel({
           {/* Fondo atenuado solo en móvil */}
           <div
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 sm:hidden"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs sm:hidden"
             aria-hidden="true"
           />
 
           <section
             aria-label="Asistente Virtual Licorería Rizzo"
-            className="pointer-events-auto relative z-10 flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-night-950 ring-1 ring-gold-400/30 shadow-2xl sm:h-[620px] sm:max-h-[85dvh] sm:w-[410px] sm:rounded-3xl"
+            className="glass-night pointer-events-auto relative z-10 flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-[#0c0c0e]/95 ring-1 ring-white/10 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.9)] sm:h-[640px] sm:max-h-[85dvh] sm:w-[416px] sm:rounded-[28px]"
           >
+            {/* Línea de acento dorado sutil superior */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/45 to-transparent" />
+
             {/* ── Cabecera del Asistente ── */}
-            <header className="flex items-center justify-between border-b border-white/10 bg-night-900 px-4 py-3">
+            <header className="flex items-center justify-between border-b border-white/[0.07] bg-[#121215]/90 px-4 py-3.5">
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <Image
@@ -294,23 +338,20 @@ function AssistantPanel({
                     alt="Licorería Rizzo"
                     width={40}
                     height={40}
-                    className="h-10 w-10 rounded-full object-cover ring-2 ring-gold-400/60"
+                    className="h-10 w-10 rounded-full object-cover ring-1 ring-gold-400/45 shadow-md shadow-black/50"
                   />
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-night-900" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#121215]" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h2 className="font-montserrat text-sm font-bold text-white">
-                      Asistente Rizzo
-                    </h2>
-                    <Sparkles className="h-3.5 w-3.5 text-gold-400" />
-                  </div>
+                  <h2 className="font-montserrat text-sm font-bold tracking-tight text-white">
+                    Asistente <span className="text-gradient-gold">Rizzo</span>
+                  </h2>
                   <p
-                    className={`font-poppins text-[11px] transition-colors ${
-                      isTyping ? "animate-pulse text-gold-300" : "text-emerald-400"
+                    className={`font-poppins text-[10px] font-medium tracking-[0.14em] uppercase transition-colors ${
+                      isTyping ? "animate-pulse text-gold-300" : "text-white/45"
                     }`}
                   >
-                    {isTyping ? "Escribiendo..." : "En línea • Cotizador al instante"}
+                    {isTyping ? "Escribiendo..." : "Cotizador al mayor"}
                   </p>
                 </div>
               </div>
@@ -321,31 +362,31 @@ function AssistantPanel({
                   onClick={handleResetChat}
                   title="Reiniciar conversación"
                   aria-label="Reiniciar conversación"
-                  className="rounded-xl p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-gold-400"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-white/45 transition-colors hover:bg-white/[0.06] hover:text-gold-300"
                 >
-                  <RotateCcw className="h-4 w-4" />
+                  <RotateCcw className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
                   title="Cerrar asistente"
                   aria-label="Cerrar asistente"
-                  className="rounded-xl p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-white/45 transition-colors hover:bg-white/[0.06] hover:text-white"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </header>
 
             {/* ── Barra de cotización activa ── */}
             {liveSummary.lines.length > 0 && (
-              <div className="flex items-center justify-between border-b border-gold-400/20 bg-gold-500/10 px-4 py-2">
+              <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#16161a] px-4 py-2">
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="h-4 w-4 text-gold-400" />
-                  <span className="font-poppins text-xs text-white/90">
-                    <strong className="text-gold-300">{liveSummary.totalItemsCount}</strong>{" "}
-                    {liveSummary.totalItemsCount === 1 ? "ítem" : "ítems"} •{" "}
-                    <strong className="font-montserrat text-gold-400">
+                  <ShoppingBag className="h-3.5 w-3.5 text-gold-400" />
+                  <span className="font-poppins text-xs text-white/75">
+                    <strong className="font-semibold text-white">{liveSummary.totalItemsCount}</strong>{" "}
+                    {liveSummary.totalItemsCount === 1 ? "ítem" : "ítems"} ·{" "}
+                    <strong className="font-montserrat font-bold text-gold-400">
                       {formatUsd(liveSummary.totalUsd)}
                     </strong>
                   </span>
@@ -353,7 +394,7 @@ function AssistantPanel({
                 <button
                   type="button"
                   onClick={() => sendQuery("Ver resumen de mi pedido")}
-                  className="rounded-lg bg-gold-400 px-2.5 py-1 font-poppins text-[11px] font-bold text-night-950 transition-colors hover:bg-gold-300"
+                  className="rounded-full bg-gold-500/15 px-3 py-1 font-poppins text-[11px] font-semibold text-gold-300 ring-1 ring-gold-400/35 transition-all hover:bg-gold-400 hover:text-night-950"
                 >
                   Ver / Enviar
                 </button>
@@ -361,7 +402,7 @@ function AssistantPanel({
             )}
 
             {/* ── Hilo de mensajes ── */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-3.5 py-4">
+            <div className="relative flex-1 space-y-3.5 overflow-y-auto px-4 py-4">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -372,8 +413,8 @@ function AssistantPanel({
                   <div
                     className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 font-poppins text-[13px] leading-relaxed ${
                       msg.sender === "user"
-                        ? "rounded-br-sm bg-gold-400 font-medium text-night-950"
-                        : "rounded-bl-sm bg-night-800 text-white/90 ring-1 ring-white/10"
+                        ? "rounded-br-xs bg-gradient-to-br from-gold-300 to-gold-500 font-medium text-night-950 shadow-[0_6px_18px_-6px_rgba(212,175,55,0.4)]"
+                        : "rounded-bl-xs bg-[#18181c] text-white/85 ring-1 ring-white/[0.07]"
                     }`}
                   >
                     {msg.text.split("\n").map((line, idx) => renderFormattedLine(line, idx))}
@@ -387,7 +428,7 @@ function AssistantPanel({
                           type="button"
                           disabled={isTyping}
                           onClick={() => sendQuery(option.query)}
-                          className="rounded-xl bg-night-900 px-2.5 py-1.5 font-poppins text-[11px] font-medium text-gold-300 ring-1 ring-gold-400/25 transition-colors hover:bg-gold-400 hover:text-night-950 disabled:opacity-50"
+                          className="rounded-full bg-white/[0.04] px-3 py-1.5 font-poppins text-[11px] font-medium text-white/80 ring-1 ring-white/10 transition-all hover:bg-gold-400/15 hover:text-gold-300 hover:ring-gold-400/35 disabled:opacity-50"
                         >
                           {option.label}
                         </button>
@@ -396,7 +437,7 @@ function AssistantPanel({
                   )}
 
                   {msg.products && msg.products.length > 0 && (
-                    <div className="mt-2 grid w-full max-w-[94%] gap-2">
+                    <div className="mt-2.5 w-full space-y-1.5 rounded-2xl bg-[#111114] p-1.5 ring-1 ring-white/[0.08]">
                       {msg.products.map((suggestion) => (
                         <AssistantProductCard
                           key={suggestion.item.id}
@@ -410,9 +451,11 @@ function AssistantPanel({
                   )}
 
                   {msg.quoteSummary && msg.quoteSummary.lines.length > 0 && (
-                    <div className="mt-2 w-full max-w-[94%]">
+                    <div className="mt-2.5 w-full">
                       <AssistantQuoteCard
                         summary={msg.quoteSummary}
+                        preferences={quotePrefs}
+                        onPreferencesChange={setQuotePrefs}
                         onRemoveLine={handleRemoveCartLine}
                       />
                     </div>
@@ -423,10 +466,10 @@ function AssistantPanel({
                       href={msg.directAction.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2 font-montserrat text-xs font-bold text-white shadow-md transition-colors hover:bg-[#20bd5a]"
+                      className="mt-2.5 inline-flex items-center gap-2 rounded-xl bg-[#18181c] px-3.5 py-2 font-montserrat text-xs font-semibold text-white/95 ring-1 ring-white/10 transition-all hover:bg-[#222228] hover:ring-gold-400/40"
                     >
                       <span>{msg.directAction.label}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5 text-[#25D366]" />
                     </a>
                   )}
                 </div>
@@ -434,13 +477,13 @@ function AssistantPanel({
 
               {isTyping && (
                 <div className="animate-fade-in-up flex items-start">
-                  <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm bg-night-800 px-3.5 py-2.5 ring-1 ring-gold-400/20">
+                  <div className="flex items-center gap-2 rounded-2xl rounded-bl-xs bg-[#18181c] px-3.5 py-2.5 ring-1 ring-white/[0.07]">
                     <div className="flex items-center gap-1">
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-gold-400 [animation-delay:-0.3s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-gold-400 [animation-delay:-0.15s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-gold-400" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-gold-400/80 [animation-delay:-0.3s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-gold-400/80 [animation-delay:-0.15s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-gold-400/80" />
                     </div>
-                    <span className="font-poppins text-[11px] text-white/55">
+                    <span className="font-poppins text-[11px] text-white/45">
                       Escribiendo...
                     </span>
                   </div>
@@ -450,52 +493,51 @@ function AssistantPanel({
               <div ref={messagesEndRef} />
             </div>
 
-            {/* ── Chips de preguntas rápidas ── */}
-            {activeChips.length > 0 && (
-              <div className="border-t border-white/5 bg-night-950 px-3 py-2">
-                <div className="scrollbar-hide flex gap-2 overflow-x-auto">
-                  {activeChips.slice(0, 4).map((chip) => (
+            {/* ── Chips de preguntas rápidas + Barra de entrada ── */}
+            <div className="border-t border-white/[0.07] bg-[#101013] px-3.5 pb-3.5 pt-2.5">
+              {activeChips.length > 0 && (
+                <div className="scrollbar-hide mb-2.5 flex gap-1.5 overflow-x-auto">
+                  {activeChips.slice(0, 5).map((chip) => (
                     <button
                       key={chip.label}
                       type="button"
                       disabled={isTyping}
                       onClick={() => sendQuery(chip.query)}
-                      className="shrink-0 rounded-full bg-night-800 px-3 py-1.5 font-poppins text-[11px] font-medium text-gold-300 ring-1 ring-gold-400/30 transition-colors hover:bg-gold-400/15 hover:text-gold-200 disabled:opacity-50"
+                      className="shrink-0 rounded-full bg-white/[0.04] px-3 py-1 font-poppins text-[11px] font-medium text-white/70 ring-1 ring-white/[0.09] transition-all hover:bg-gold-400/15 hover:text-gold-300 hover:ring-gold-400/35 disabled:opacity-50"
                     >
                       {chip.label}
                     </button>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* ── Barra de entrada ── */}
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                sendQuery(input);
-              }}
-              className="flex items-center gap-2 border-t border-white/10 bg-night-900 px-3 py-2.5"
-            >
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Escribe un producto o pedido..."
-                enterKeyHint="send"
-                maxLength={300}
-                className="flex-1 rounded-xl bg-night-950 px-3.5 py-2.5 font-poppins text-base text-white placeholder:text-white/40 ring-1 ring-white/10 focus:outline-none focus:ring-gold-400/60 sm:text-sm"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || isTyping}
-                aria-label="Enviar mensaje"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-400 text-night-950 transition-all hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  sendQuery(input);
+                }}
+                className="flex items-center gap-2 rounded-2xl bg-[#18181c] p-1.5 pl-3.5 ring-1 ring-white/10 transition-all focus-within:ring-gold-400/45"
               >
-                <Send className="h-4 w-4" />
-              </button>
-            </form>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Pregunta por un precio, producto u horario..."
+                  enterKeyHint="send"
+                  maxLength={300}
+                  className="flex-1 bg-transparent py-1.5 font-poppins text-base text-white placeholder:text-white/35 focus:outline-none sm:text-[13px]"
+                />
+                <button
+                  type="submit"
+                  disabled={!input.trim() || isTyping}
+                  aria-label="Enviar mensaje"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-400 text-night-950 shadow-[0_0_12px_rgba(212,175,55,0.25)] transition-all hover:bg-gold-300 disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-white/25 disabled:shadow-none"
+                >
+                  <ArrowUp className="h-4 w-4" strokeWidth={2.5} />
+                </button>
+              </form>
+            </div>
       </section>
     </div>
   );
