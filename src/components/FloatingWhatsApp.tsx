@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BUSINESS_CONFIG, buildDirectWhatsAppUrl } from "@/config/business";
 
 export default function FloatingWhatsApp() {
   const [isVisible, setIsVisible] = useState(false);
-  const phoneNumber = "584166713911";
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-    "Hola, me interesa hacer un pedido al mayor."
-  )}`;
+  const whatsappUrl = buildDirectWhatsAppUrl(BUSINESS_CONFIG.defaultWhatsAppGreeting);
 
   // Un pequeño retraso para que aparezca después de que cargue la interfaz, llamando un poco más la atención
   useEffect(() => {

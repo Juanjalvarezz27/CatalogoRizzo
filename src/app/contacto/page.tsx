@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Link from "next/link";
 import { ChevronRight, ArrowLeft, Mail } from "lucide-react";
 import Image from "next/image";
+import { BUSINESS_CONFIG, buildDirectWhatsAppUrl } from "@/config/business";
 
 
 export const metadata: Metadata = {
@@ -11,10 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const phoneNumber = "584166713911";
-  const displayPhone = "0416-6713911";
-  const emailAddress = "licoreriarizzo@gmail.com";
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hola, me interesa hacer un pedido al mayor.")}`;
+  const displayPhone = BUSINESS_CONFIG.displayPhone;
+  const emailAddress = BUSINESS_CONFIG.email;
+  const whatsappUrl = buildDirectWhatsAppUrl(BUSINESS_CONFIG.defaultWhatsAppGreeting);
   const instagramUrl = "https://instagram.com/licoreriarizzo";
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">

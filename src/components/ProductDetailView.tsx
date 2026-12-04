@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Package, MessageCircle, Info, Sparkles, Check, DollarSign } from "lucide-react";
 import { type Product } from "@/data/products";
+import { buildDirectWhatsAppUrl } from "@/config/business";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -38,12 +39,11 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
   const hasPrice = activeVariant.precio_caja !== undefined && activeVariant.precio_unidad !== undefined;
 
   // Construcción dinámica del mensaje de WhatsApp sin caracteres especiales
-  const whatsappNumber = "584166713911";
   const whatsappText = hasPrice
     ? `Hola Licorería Rizzo, deseo hacer un pedido de:\n\n*Producto:* ${product.nombre}\n*Presentación:* ${activeVariant.presentacion}\n*Precio Ref:* ${formatMoney(activeVariant.precio_unidad!)} Unidad | ${formatMoney(activeVariant.precio_caja!)} Caja (x${activeVariant.cantidad_caja} unid.)`
     : `Hola Licorería Rizzo, deseo consultar disponibilidad y precio del producto: ${product.nombre} (${product.categoria}) - Presentación: ${activeVariant.presentacion}.`;
 
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = buildDirectWhatsAppUrl(whatsappText);
 
   return (
     <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-start">

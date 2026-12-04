@@ -7,6 +7,7 @@ import SearchBar from "@/components/SearchBar";
 import CategoryFilter from "@/components/CategoryFilter";
 import ProductGrid from "@/components/ProductGrid";
 import { products, type Category } from "@/data/products";
+import { BUSINESS_CONFIG } from "@/config/business";
 import { LayoutGrid, MapPin, Phone, Package, Mail } from "lucide-react";
 import Image from "next/image";
 
@@ -231,14 +232,14 @@ export default function CatalogView() {
                   <span>@licoreriarizzo</span>
                 </a>
                 
-                <a href="https://wa.me/584166713911" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-poppins text-sm text-white/70 transition-colors hover:text-[#25D366]">
+                <a href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-poppins text-sm text-white/70 transition-colors hover:text-[#25D366]">
                   <Phone className="h-4 w-4" />
-                  <span>0416-6713911</span>
+                  <span>{BUSINESS_CONFIG.displayPhone}</span>
                 </a>
 
-                <a href="mailto:licoreriarizzo@gmail.com" className="flex items-center gap-2 font-poppins text-sm text-white/70 transition-colors hover:text-gold-400">
+                <a href={`mailto:${BUSINESS_CONFIG.email}`} className="flex items-center gap-2 font-poppins text-sm text-white/70 transition-colors hover:text-gold-400">
                   <Mail className="h-4 w-4" />
-                  <span>licoreriarizzo@gmail.com</span>
+                  <span>{BUSINESS_CONFIG.email}</span>
                 </a>
 
                 <div className="flex items-center gap-2 font-poppins text-sm text-white/70">

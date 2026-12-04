@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import FloatingActions from "@/components/FloatingActions";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -56,7 +56,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-night-950">
         {children}
-        <FloatingWhatsApp />
+        <FloatingActions />
       </body>
     </html>
   );
