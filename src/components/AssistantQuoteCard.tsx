@@ -64,44 +64,44 @@ export default function AssistantQuoteCard({
   };
 
   return (
-    <div className="rounded-2xl bg-[#111114] p-2 ring-1 ring-white/[0.08]">
+    <div className="divide-y divide-white/[0.07] rounded-2xl bg-[#18181d] p-4 ring-1 ring-white/[0.09] shadow-lg shadow-black/30">
       {/* ── Cabecera de la cotización ── */}
-      <div className="flex items-center justify-between px-1.5 pb-2 pt-0.5">
-        <div className="flex items-center gap-1.5">
-          <ReceiptText className="h-3.5 w-3.5 text-gold-400" />
-          <span className="font-montserrat text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-300/90">
+      <div className="flex items-center justify-between pb-3">
+        <div className="flex items-center gap-2">
+          <ReceiptText className="h-4 w-4 text-gold-400" />
+          <span className="font-montserrat text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300/95">
             Cotización armada
           </span>
         </div>
-        <span className="rounded-full bg-gold-500/10 px-2 py-0.5 font-poppins text-[10px] font-medium text-gold-300/85 ring-1 ring-gold-400/20">
+        <span className="rounded-full bg-gold-500/10 px-2.5 py-0.5 font-poppins text-[10.5px] font-medium text-gold-300/90 ring-1 ring-gold-400/20">
           {summary.totalItemsCount} {summary.totalItemsCount === 1 ? "ítem" : "ítems"}
         </span>
       </div>
 
-      {/* ── Cards individuales de cada producto ── */}
-      <ul className="space-y-1.5">
+      {/* ── Líneas del pedido ── */}
+      <ul className="space-y-3 py-3.5">
         {summary.lines.map((line) => (
           <li
             key={`${line.itemId}-${line.mode}`}
-            className="flex items-start justify-between gap-2.5 rounded-xl bg-[#1a1a1f] px-3 py-2.5 ring-1 ring-white/[0.07] transition-colors hover:ring-white/[0.12]"
+            className="flex items-start justify-between gap-3"
           >
             <div className="min-w-0 flex-1">
-              <div className="flex items-start gap-1.5">
-                <span className="mt-0.5 inline-flex shrink-0 items-center rounded-md bg-gold-500/10 px-1.5 py-0.5 font-montserrat text-[10px] font-bold text-gold-300 ring-1 ring-gold-400/20">
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 inline-flex shrink-0 items-center rounded-md bg-gold-500/10 px-1.5 py-0.5 font-montserrat text-[10.5px] font-bold text-gold-300 ring-1 ring-gold-400/20">
                   {line.quantity}x
                 </span>
-                <p className="font-montserrat text-[12.5px] font-semibold leading-snug text-white/95">
+                <p className="font-montserrat text-[13px] font-semibold leading-snug text-white/95">
                   {formatProductTitle(line.descripcion)}
                 </p>
               </div>
-              <p className="mt-1 font-poppins text-[10.5px] text-white/45">
+              <p className="mt-1 font-poppins text-[11px] text-white/45">
                 {line.mode === "caja" ? `Caja (x${line.cantidadCaja})` : "Unidad"} ·{" "}
                 {formatUsd(line.unitPrice)} c/u
               </p>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
-              <span className="font-montserrat text-[12.5px] font-bold text-white/95">
+            <div className="flex shrink-0 items-center gap-1.5">
+              <span className="font-montserrat text-[13px] font-bold text-white/95">
                 {formatUsd(line.subtotal)}
               </span>
               {onRemoveLine && (
@@ -109,7 +109,7 @@ export default function AssistantQuoteCard({
                   type="button"
                   onClick={() => onRemoveLine(line.itemId, line.mode)}
                   aria-label="Quitar producto"
-                  className="rounded-lg p-1 text-white/30 transition-colors hover:bg-white/[0.06] hover:text-red-400"
+                  className="rounded-lg p-1 text-white/35 transition-colors hover:bg-white/[0.06] hover:text-red-400"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -120,16 +120,16 @@ export default function AssistantQuoteCard({
       </ul>
 
       {/* ── Opciones de entrega y pago ── */}
-      <div className="mt-1.5 space-y-2 rounded-xl bg-[#16161b] p-3 ring-1 ring-white/[0.07]">
+      <div className="space-y-3 py-3.5">
         <div>
-          <span className="mb-1 block font-poppins text-[10px] font-medium uppercase tracking-wider text-white/40">
+          <span className="mb-1.5 block font-poppins text-[10px] font-medium uppercase tracking-wider text-white/45">
             Entrega
           </span>
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#101013] p-0.5 ring-1 ring-white/[0.07]">
+          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#111115] p-1 ring-1 ring-white/[0.07]">
             <button
               type="button"
               onClick={() => setDelivery("tienda")}
-              className={`rounded-md px-2 py-1 font-poppins text-[10.5px] transition-all ${
+              className={`rounded-lg px-2.5 py-1.5 font-poppins text-[11px] transition-all ${
                 activeDelivery === "tienda"
                   ? "bg-gold-500/15 font-semibold text-gold-300 ring-1 ring-gold-400/35"
                   : "text-white/50 hover:text-white/85"
@@ -140,7 +140,7 @@ export default function AssistantQuoteCard({
             <button
               type="button"
               onClick={() => setDelivery("delivery")}
-              className={`rounded-md px-2 py-1 font-poppins text-[10.5px] transition-all ${
+              className={`rounded-lg px-2.5 py-1.5 font-poppins text-[11px] transition-all ${
                 activeDelivery === "delivery"
                   ? "bg-gold-500/15 font-semibold text-gold-300 ring-1 ring-gold-400/35"
                   : "text-white/50 hover:text-white/85"
@@ -152,19 +152,19 @@ export default function AssistantQuoteCard({
         </div>
 
         <div>
-          <span className="mb-1 block font-poppins text-[10px] font-medium uppercase tracking-wider text-white/40">
+          <span className="mb-1.5 block font-poppins text-[10px] font-medium uppercase tracking-wider text-white/45">
             Método de pago
           </span>
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {BUSINESS_CONFIG.paymentMethods.map((method) => (
               <button
                 key={method}
                 type="button"
                 onClick={() => setPayment(method)}
-                className={`rounded-md px-2 py-0.5 font-poppins text-[10px] transition-all ${
+                className={`rounded-lg px-2.5 py-1 font-poppins text-[10.5px] transition-all ${
                   activePayment === method
                     ? "bg-gold-500/15 font-semibold text-gold-300 ring-1 ring-gold-400/35"
-                    : "bg-[#101013] text-white/50 ring-1 ring-white/[0.07] hover:text-white/85"
+                    : "bg-[#111115] text-white/50 ring-1 ring-white/[0.07] hover:text-white/85"
                 }`}
               >
                 {method}
@@ -174,31 +174,31 @@ export default function AssistantQuoteCard({
         </div>
       </div>
 
-      {/* ── Bloque resumen de total, copia y envío ── */}
-      <div className="mt-1.5 rounded-xl bg-[#16161b] p-3 ring-1 ring-white/[0.07]">
+      {/* ── Total, copia y envío ── */}
+      <div className="pt-3.5">
         <div className="flex items-baseline justify-between gap-2">
           <span className="font-poppins text-xs font-medium text-white/60">
             Total estimado (USD)
           </span>
-          <span className="font-montserrat text-lg font-extrabold tracking-tight text-gradient-gold">
+          <span className="font-montserrat text-xl font-extrabold tracking-tight text-gradient-gold">
             {formatUsd(summary.totalUsd)}
           </span>
         </div>
 
-        <p className="mt-1 font-poppins text-[10px] leading-relaxed text-white/40">
+        <p className="mt-1 font-poppins text-[10.5px] leading-relaxed text-white/40">
           {ASSISTANT_BUSINESS_RULES.exchangeNote}
         </p>
 
-        <div className="mt-3 flex items-center gap-1.5">
+        <div className="mt-3.5 flex items-center gap-2">
           <button
             type="button"
             onClick={handleCopy}
             title="Copiar cotización"
             aria-label="Copiar cotización"
-            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 font-poppins text-[11px] font-medium ring-1 transition-all ${
+            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 font-poppins text-xs font-medium ring-1 transition-all ${
               copied
                 ? "bg-emerald-500/15 text-emerald-300 ring-emerald-400/35"
-                : "bg-[#101013] text-white/75 ring-white/10 hover:bg-[#1c1c22] hover:text-white"
+                : "bg-[#111115] text-white/75 ring-white/10 hover:bg-[#1e1e25] hover:text-white"
             }`}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -209,7 +209,7 @@ export default function AssistantQuoteCard({
             href={dynamicWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-9 flex-1 items-center justify-between gap-2 rounded-xl bg-[#101013] px-3.5 ring-1 ring-white/10 transition-all hover:bg-[#1c1c22] hover:ring-gold-400/40"
+            className="group flex h-9 flex-1 items-center justify-between gap-2 rounded-xl bg-[#111115] px-3.5 ring-1 ring-white/10 transition-all hover:bg-[#1e1e25] hover:ring-gold-400/40"
           >
             <span className="flex items-center gap-2 font-montserrat text-xs font-semibold text-white/95">
               <svg

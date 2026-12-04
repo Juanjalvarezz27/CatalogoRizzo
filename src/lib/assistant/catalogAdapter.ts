@@ -17,14 +17,21 @@ const SYNONYM_EXPANDERS: Array<[RegExp, string]> = [
   [/\bpolar\b/g, "polar polarcita birra cerveza"],
   [/\bbreeze\b/g, "breeze birra cerveza"],
   [/\bzulia\b/g, "zulia birra cerveza"],
-  [/\bblack label\b/g, "black label etiqueta negra johnnie walker wisky whiskey"],
-  [/\bblack\s*&?\s*white\b/g, "black white blanco y negro wisky whiskey"],
-  [/\bbuchanans?\b/g, "buchanans bucanas buchanan wisky whiskey"],
+  [/\bblack label\b/g, "black label etiqueta negra johnnie walker jhonnie jhonny wisky whiskey"],
+  [/\bblack\s*&?\s*white\b/g, "black white blackwhite blanco y negro blanquinegro wisky whiskey"],
+  [/\bbuchanans?\b/g, "buchanans bucanas buchanan buchana wisky whiskey"],
+  [/\bold\s*parr\b/g, "old parr oldpar oldparr olpar wisky whiskey"],
+  [/\bchivas\b/g, "chivas regal chiva wisky whiskey"],
   [/\bgordons?\b/g, "gordons gordon ginebra gin"],
-  [/\btanqueray\b/g, "tanqueray ginebra gin"],
-  [/\bsanta teresa\b/g, "santa teresa st"],
+  [/\btanqueray\b/g, "tanqueray tanquerai ginebra gin"],
+  [/\bsanta teresa\b/g, "santa teresa santateresa st teresa"],
+  [/\bgran reserva\b/g, "gran reserva granreserva"],
+  [/\bcarta roja\b/g, "carta roja cartaroja"],
+  [/\bcinco estrellas\b/g, "cinco estrellas cincoestrellas"],
+  [/\bel chama\b/g, "el chama elchama"],
   [/\bcacique\b/g, "cacique ron"],
   [/\bbarrica\b/g, "barrica ron"],
+  [/\bcarupano\b/g, "carupano ron"],
   [/\bcartujo\b/g, "cartujo anis"],
   [/\brumbero\b/g, "rumbero anis"],
   [/\bantioqueno\b/g, "antioqueno aguardiente guaro"],
@@ -33,9 +40,9 @@ const SYNONYM_EXPANDERS: Array<[RegExp, string]> = [
   [/\bcaribena\b/g, "caribena sangria"],
   [/\batrevida\b/g, "atrevida sangria"],
   [/\bcocuy\b/g, "cocuy penca clarito macerado"],
-  [/\babsolut\b/g, "absolut vodka"],
+  [/\babsolut\b/g, "absolut absolute vodka"],
   [/\bfinlandia\b/g, "finlandia vodka"],
-  [/\bbaileys\b/g, "baileys crema"],
+  [/\bbaileys\b/g, "baileys beilis beilys bailey baylis crema"],
   [/\bamarula\b/g, "amarula crema"],
   [/\bbelmont\b/g, "belmont cigarros cigarrillos"],
   [/\blucky strike\b/g, "lucky strike cigarros cigarrillos"],
@@ -56,8 +63,15 @@ export function normalizeAssistantText(input: string): string {
     .trim();
 }
 
-function buildSearchText(descripcion: string, categoria: string): string {
-  let base = normalizeAssistantText(`${descripcion} ${categoria}`);
+function buildSearchText(
+  descripcion: string,
+  categoria: string,
+  marca: string,
+  tamano: string,
+  envase: string
+): string {
+  const envaseHint = envase === "botella_retornable" ? "botella retornable" : envase;
+  let base = normalizeAssistantText(`${descripcion} ${categoria} ${marca} ${tamano} ${envaseHint}`);
   for (const [pattern, expansion] of SYNONYM_EXPANDERS) {
     if (pattern.test(base)) {
       base = `${base} ${expansion}`;
@@ -183,7 +197,13 @@ export function getAssistantCatalog(): LoadedAssistantCatalog {
     for (const prod of catGroup.productos) {
       counter += 1;
       const id = slugifyId(catGroup.categoria, prod.descripcion, counter);
-      const normalizedText = buildSearchText(prod.descripcion, catGroup.categoria);
+      const normalizedText = buildSearchText(
+        prod.descripcion,
+        catGroup.categoria,
+        prod.marca,
+        prod.tamano,
+        prod.envase
+      );
       const tokens = Array.from(new Set(normalizedText.split(" ").filter(Boolean)));
       const hasValidPrice = prod.precio_unidad > 0 && prod.precio_caja > 0;
       const matchedProduct = matchCatalogProduct(
@@ -204,6 +224,11 @@ export function getAssistantCatalog(): LoadedAssistantCatalog {
         normalizedText,
         tokens,
         normalizedCategory,
+        tipoProducto: prod.tipo_producto,
+        envase: prod.envase,
+        tamano: prod.tamano,
+        marca: prod.marca,
+        esPuro: prod.es_puro,
         productId: matchedProduct?.id,
         imagenUrl: matchedProduct?.imagenUrl,
       };

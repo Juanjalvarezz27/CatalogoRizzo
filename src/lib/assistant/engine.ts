@@ -13,6 +13,8 @@ import {
   type CartDraftItem,
 } from "./quoteEngine";
 import {
+  ENVASE_DISPLAY_LABELS,
+  TYPE_DISPLAY_LABELS,
   extractMeaningfulTokens,
   findCategoryMention,
   findMatchingCategory,
@@ -20,7 +22,9 @@ import {
   getEventRecommendationItems,
   getItemsByCategory,
   getPromoItems,
+  hasStrongProductMatch,
   searchCatalogItems,
+  strictSearchCatalog,
 } from "./search";
 import type {
   AssistantItem,
@@ -66,7 +70,7 @@ function createId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function getDefaultChips(hasItems: boolean): QuickChip[] {
+export function getDefaultChips(hasItems: boolean): QuickChip[] {
   if (hasItems) {
     return [
       { label: "Ver resumen y enviar", query: "Ver resumen de mi pedido" },
@@ -97,17 +101,45 @@ export function createWelcomeMessage(hasItems = false): ChatMessage {
   };
 }
 
+export function getLiveTrujilloStatus(): { timeLabel: string; isOpen: boolean } {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Caracas",
+    hour12: false,
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(now);
+
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "12");
+  const minute = Number(parts.find((p) => p.type === "minute")?.value ?? "0");
+  const totalMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
+  const isOpen = totalMinutes >= 9 * 60 && totalMinutes < 18 * 60 + 30;
+
+  const timeLabel = new Intl.DateTimeFormat("es-VE", {
+    timeZone: "America/Caracas",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+
+  return { timeLabel, isOpen };
+}
+
 function detectOperationalQuery(
   rawQuery: string,
   normalized: string
 ): { reply: string; directAction?: { label: string; url: string } } | null {
+  const asksCurrentTime =
+    /\b(que hora es|dime la hora|que hora son|la hora|tienes hora|hora actual)\b/.test(normalized) &&
+    !/\b(abren|cierran|trabajan|atienden|horario)\b/.test(normalized);
+
   const asksStoreSummary =
     /\b(horarios? y pagos?|info tienda|informacion de la tienda|como comprar|como pedir|reglas|condiciones)\b/.test(
       normalized
     );
 
   const asksLocationOrHours =
-    /\b(horario|horarios|hora|horas|abren|cierran|abierto|atienden|direccion|ubicacion|ubicados|donde estan|donde quedan|llegar|trujillo|instagram|redes)\b/.test(
+    /\b(horario|horarios|hora|horas|abren|abre|abierto|abierta|abiertos|cierran|cierra|cerrado|trabajan|trabaja|atienden|atiende|laboran|direccion|ubicacion|ubicados|donde|donde estan|donde quedan|llegar|trujillo|instagram|redes)\b/.test(
       normalized
     );
 
@@ -117,7 +149,7 @@ function detectOperationalQuery(
     );
 
   const asksDelivery =
-    /\b(delivery|envio|envios|despacho|domicilio|llevan|entrega|entregas|retiro|tienda|zona|zonas)\b/.test(
+    /\b(delivery|envio|envios|despacho|domicilio|llevan|llegan|entrega|entregas|retiro|tienda|zona|zonas|valera|carvajal|bocono|pampan|pampanito|motatan|escucque|betijoque)\b/.test(
       normalized
     );
 
@@ -125,6 +157,15 @@ function detectOperationalQuery(
     /\b(asesor|humano|persona|vendedor|hablar con|telefono|numero|whatsapp|contacto)\b/.test(
       normalized
     );
+
+  if (asksCurrentTime) {
+    const { timeLabel, isOpen } = getLiveTrujilloStatus();
+    return {
+      reply: `En Trujillo son las *${timeLabel}* — en este momento *${
+        isOpen ? "estamos abiertos" : "estamos cerrados"
+      }* (atendemos de *${BUSINESS_CONFIG.hours}*).\n\n• *Dirección:* ${BUSINESS_CONFIG.address}\n• *Despacho:* ${BUSINESS_CONFIG.deliverySummary}`,
+    };
+  }
 
   if (asksHuman) {
     return {
@@ -140,11 +181,13 @@ function detectOperationalQuery(
   }
 
   if (asksStoreSummary || (asksLocationOrHours && asksPayments)) {
+    const { timeLabel, isOpen } = getLiveTrujilloStatus();
     return {
       reply: [
         `*Información de ${BUSINESS_CONFIG.name} (${BUSINESS_CONFIG.city}):*`,
-        `• *Dirección:* ${BUSINESS_CONFIG.address}`,
+        `• *Estado ahora (${timeLabel}):* ${isOpen ? "Abiertos" : "Cerrados"}`,
         `• *Horario:* ${BUSINESS_CONFIG.hours}`,
+        `• *Dirección:* ${BUSINESS_CONFIG.address}`,
         `• *Despacho:* ${BUSINESS_CONFIG.deliverySummary}`,
         `• *Métodos de pago:* ${BUSINESS_CONFIG.paymentMethods.join(", ")}`,
         `• *Instagram:* ${BUSINESS_CONFIG.instagram}`,
@@ -173,11 +216,13 @@ function detectOperationalQuery(
   }
 
   if (asksLocationOrHours) {
+    const { timeLabel, isOpen } = getLiveTrujilloStatus();
     return {
       reply: [
         `*Ubicación y horario de ${BUSINESS_CONFIG.name}:*`,
-        `• *Dirección:* ${BUSINESS_CONFIG.address}`,
+        `• *Estado ahora (${timeLabel}):* ${isOpen ? "Abiertos" : "Cerrados"}`,
         `• *Horario:* ${BUSINESS_CONFIG.hours}`,
+        `• *Dirección:* ${BUSINESS_CONFIG.address}`,
         `• *Despacho:* ${BUSINESS_CONFIG.deliverySummary}`,
         `• *Instagram:* ${BUSINESS_CONFIG.instagram}`,
       ].join("\n"),
@@ -185,9 +230,12 @@ function detectOperationalQuery(
   }
 
   if (asksPayments) {
+    const mentionsZelle = /\bzelle\b/.test(normalized);
     return {
       reply: [
-        `*Métodos de pago aceptados:*`,
+        mentionsZelle
+          ? "Por ahora no manejamos Zelle. *Nuestros métodos de pago aceptados son:*"
+          : "*Métodos de pago aceptados:*",
         `${BUSINESS_CONFIG.paymentMethods.join(" · ")}`,
         "",
         `*Modalidad:* ${ASSISTANT_BUSINESS_RULES.wholesalePolicy}`,
@@ -248,6 +296,34 @@ function extractClauseIntent(clause: string): {
     hasPriceInquiry,
     searchText,
   };
+}
+
+export function formatRepresentativeSummaryLines(items: AssistantItem[]): string {
+  return items
+    .map((item) => {
+      const title = formatProductTitle(item.descripcion);
+      if (!item.hasValidPrice) return `• *${title}* — Precio sujeto a consulta`;
+      if (item.cantidadCaja > 1) {
+        return `• *${title}* — Unid: ${formatUsd(item.precioUnidad)} | Caja (x${item.cantidadCaja}): ${formatUsd(
+          item.precioCaja
+        )}`;
+      }
+      return `• *${title}* — ${formatUsd(item.precioUnidad)}`;
+    })
+    .join("\n");
+}
+
+function getCategorySecondaryNote(category: string): string | undefined {
+  if (category === "RONES") {
+    return "También contamos con opciones más económicas en *Licores de Ron* (desde $1.85 la unidad) por si te interesan.";
+  }
+  if (category === "WHISKY") {
+    return "También tenemos opciones más económicas en *Licores de Whisky* (desde $3.99 la unidad) por si te interesan.";
+  }
+  if (category === "TEQUILAS") {
+    return "También contamos con opciones económicas en *Licores de Agave* (desde $5.68 la unidad).";
+  }
+  return undefined;
 }
 
 function mergeIntoCart(
@@ -398,8 +474,11 @@ export function processAssistantMessage(
     };
   }
 
-  // 3. Ver categorías disponibles
-  if (/\b(ver categorias|categorias|que venden|menu|catalogo)\b/.test(normalized)) {
+  // 3. Ver categorías disponibles (o consultas sueltas tipo "precio", "precios", "lista")
+  if (
+    /\b(ver categorias|categorias|que venden|menu|catalogo)\b/.test(normalized) ||
+    /^(precio|precios|lista|tarifas?)$/.test(normalized)
+  ) {
     const categoryOptions: QuickChip[] = catalog.categories.map((cat) => ({
       label: cat,
       query: cat,
@@ -424,8 +503,8 @@ export function processAssistantMessage(
     context.lastCategory &&
     /^(ver mas|ver mas opciones|mas opciones|mas|siguiente|siguientes|otros|otras)$/.test(normalized)
   ) {
-    const nextOffset = (context.lastCategoryOffset ?? 0) + 8;
-    const page = getItemsByCategory(context.lastCategory, 8, nextOffset);
+    const nextOffset = (context.lastCategoryOffset ?? 0) + 6;
+    const page = getItemsByCategory(context.lastCategory, 6, nextOffset);
 
     if (page.items.length === 0) {
       return {
@@ -467,10 +546,10 @@ export function processAssistantMessage(
     };
   }
 
-  // 4. Consultas operativas (horarios, dirección, entregas, métodos de pago, tasa BCV)
+  // 4. Consultas operativas (horarios, hora actual, dirección, entregas, métodos de pago, tasa BCV)
   const operationalQuery = detectOperationalQuery(trimmed, normalized);
   const potentialProductsDirect = searchCatalogItems(trimmed, 5);
-  if (operationalQuery && potentialProductsDirect.length === 0) {
+  if (operationalQuery && !hasStrongProductMatch(trimmed)) {
     return {
       updatedCart: workingCart,
       updatedContext: context,
@@ -485,8 +564,34 @@ export function processAssistantMessage(
     };
   }
 
-  // 4.5 Promociones y combos del catálogo
-  if (/\b(promo|promocion|promociones|oferta|ofertas|descuento|descuentos|obsequio)\b/.test(normalized)) {
+  // 4.2 Identidad, ayuda o cómo funciona el asistente
+  if (
+    /\b(quien eres|como te llamas|eres un bot|eres una ia|que puedes hacer|que haces|para que sirves|ayuda|como funciona|no entiendo)\b/.test(
+      normalized
+    ) &&
+    !hasStrongProductMatch(trimmed)
+  ) {
+    return {
+      updatedCart: workingCart,
+      updatedContext: context,
+      botMessage: {
+        id: createId(),
+        sender: "bot",
+        timestamp: Date.now(),
+        text: `Soy el asistente virtual de *${BUSINESS_CONFIG.name}* (${BUSINESS_CONFIG.city}). Puedo ayudarte al instante con:\n• *Precios y disponibilidad* por caja o unidad (ej: *"¿a cómo la caja de Zulia?"*)\n• *Promociones, presupuestos o recomendaciones* para reuniones\n• *Horarios, dirección, delivery y métodos de pago* (incluido Cashea)\n• *Armar tu cotización* para enviarla lista por WhatsApp`,
+        chips: getDefaultChips(workingCart.length > 0),
+      },
+    };
+  }
+
+  // 4.5 Promociones y combos del catálogo (solo si no nombró un producto específico con "promo" en su descripción)
+  const promoStrippedTokens = extractMeaningfulTokens(
+    normalized.replace(/\b(promo|promocion|promociones|oferta|ofertas|descuento|descuentos|obsequio)\b/g, " ")
+  );
+  if (
+    /\b(promo|promocion|promociones|oferta|ofertas|descuento|descuentos|obsequio)\b/.test(normalized) &&
+    promoStrippedTokens.length === 0
+  ) {
     const promos = getPromoItems(6);
     if (promos.length > 0) {
       return {
@@ -562,7 +667,7 @@ export function processAssistantMessage(
 
   // 4.7 Búsqueda por presupuesto ("menos de $20", "ron económico", "whisky premium")
   const budgetIntent = parseBudgetQuery(normalized);
-  if (budgetIntent) {
+  if (budgetIntent && (budgetIntent.maxPrice !== undefined || !hasStrongProductMatch(trimmed))) {
     const mentionedCat = findCategoryMention(trimmed);
     const budgetMatches = getBudgetItems({
       maxPrice: budgetIntent.maxPrice,
@@ -695,10 +800,38 @@ export function processAssistantMessage(
       };
     }
 
-    // Cambio solo de modalidad ("¿y por unidad?", "¿a cómo la caja?") sobre lo último mostrado
+    // Cambio de modalidad o pedido directo sobre el último producto único mostrado (ej. "dame 2 cajas" vs "¿y por unidad?")
     const remainingTokens = extractMeaningfulTokens(clauseData.searchText);
     const asksModeSwitch =
       remainingTokens.length === 0 && (BOX_MODE_REGEX.test(normalized) || UNIT_MODE_REGEX.test(normalized));
+
+    if (
+      asksModeSwitch &&
+      context.lastProducts.length === 1 &&
+      (clauseData.hasExplicitOrderVerb || (clauseData.hasExplicitQuantity && !clauseData.hasPriceInquiry)) &&
+      context.lastProducts[0].hasValidPrice
+    ) {
+      const target = context.lastProducts[0];
+      workingCart = mergeIntoCart(workingCart, target, clauseData.mode, clauseData.quantity);
+      const effectiveMode = target.cantidadCaja <= 1 ? "unidad" : clauseData.mode;
+      const unitPrice = effectiveMode === "caja" ? target.precioCaja : target.precioUnidad;
+      const summary = buildQuoteSummary(workingCart);
+
+      return {
+        updatedCart: workingCart,
+        updatedContext: { ...context, lastProducts: [target], lastMode: effectiveMode },
+        botMessage: {
+          id: createId(),
+          sender: "bot",
+          timestamp: Date.now(),
+          text: `Agregué *${clauseData.quantity} x ${formatProductTitle(target.descripcion)}* (${
+            effectiveMode === "caja" ? `caja x${target.cantidadCaja}` : "unidad"
+          }) — ${formatUsd(unitPrice * clauseData.quantity)}.`,
+          quoteSummary: summary,
+          chips: getDefaultChips(true),
+        },
+      };
+    }
 
     if (asksModeSwitch) {
       const switchedMode: SaleMode = UNIT_MODE_REGEX.test(normalized) ? "unidad" : "caja";
@@ -730,8 +863,15 @@ export function processAssistantMessage(
       };
     }
 
-    // Referencia a presentación/detalle dentro de los últimos productos (ej: "y el de litro?", "el de 0.75")
-    if (remainingTokens.length > 0 && potentialProductsDirect.length === 0) {
+    // Referencia a presentación/detalle dentro de los últimos productos (ej: "1L", "0.75", "el de litro")
+    const isPresentationToken = (t: string) =>
+      /^(?:\d+(?:\.\d+)?l?|litro|litros|media|grande|lata|latas|botella|retornable|ret|blanco|dorado|anejo|reposado|especial|promo|azul|natural|12|18|40|80|250ml|355ml|295ml|207ml)$/.test(
+        t
+      );
+    const onlyPresentationFollowup =
+      remainingTokens.length > 0 && remainingTokens.every(isPresentationToken);
+
+    if (remainingTokens.length > 0 && (onlyPresentationFollowup || potentialProductsDirect.length === 0)) {
       const contextMatches = matchItemInPreviousList(context.lastProducts, remainingTokens);
       if (contextMatches.length > 0) {
         const chosen = contextMatches[0];
@@ -785,15 +925,29 @@ export function processAssistantMessage(
     }
   }
 
-  // 6. Búsqueda por categoría exacta o alias (ej. "Rones", "Whisky", "Birras")
+  // 6. Búsqueda por categoría exacta o alias (ej. "Rones", "Whisky", "Cervezas")
   const matchedCategory = findMatchingCategory(trimmed);
   if (matchedCategory) {
-    const page = getItemsByCategory(matchedCategory, 8, 0);
+    const page = getItemsByCategory(matchedCategory, 6, 0);
     const suggested: SuggestedProductAction[] = page.items.map((item) => ({
       item,
       defaultMode: item.cantidadCaja > 1 ? "caja" : "unidad",
       defaultQuantity: 1,
     }));
+
+    const isWide = page.total > page.items.length;
+    const secondary = getCategorySecondaryNote(matchedCategory);
+    const textParts: string[] = [
+      isWide
+        ? `En *${matchedCategory}* tenemos ${page.total} opciones (${catalog.lista}). Te muestro ${page.items.length} representativas de menor a mayor precio:\n\n${formatRepresentativeSummaryLines(
+            page.items
+          )}`
+        : `Opciones disponibles en *${matchedCategory}* (${catalog.lista}):\n\n${formatRepresentativeSummaryLines(
+            page.items
+          )}`,
+    ];
+    if (secondary) textParts.push(secondary);
+    if (isWide) textParts.push("¿Buscas alguna marca o presupuesto en particular?");
 
     return {
       updatedCart: workingCart,
@@ -806,7 +960,7 @@ export function processAssistantMessage(
         id: createId(),
         sender: "bot",
         timestamp: Date.now(),
-        text: `Estos son productos disponibles en *${matchedCategory}* (${catalog.lista}). Puedes revisar sus precios por caja/unidad o agregarlos si quieres armar pedido:`,
+        text: textParts.join("\n\n"),
         products: suggested,
         inlineOptions: page.hasMore ? [{ label: "Ver más opciones", query: "Ver más" }] : undefined,
         chips: getDefaultChips(workingCart.length > 0),
@@ -814,16 +968,195 @@ export function processAssistantMessage(
     };
   }
 
-  // 7. Procesamiento multi-ítem o consulta rápida de precio y disponibilidad
-  const clauses = trimmed
-    .split(/\s*(?:,|\n|\+|\sy\s)\s*/i)
-    .map((c) => c.trim())
-    .filter(Boolean);
+  // 7. Procesamiento multi-ítem o consulta estricta por atributos (tipo, envase, marca, tamaño)
+  const normalizedDecimalsInput = trimmed.replace(/(\d),(\d)/g, "$1.$2");
+  const isSinglePhraseWithY = /\b(blanco y negro|menta y eucalipto|tinta y blanca|cafe y harina)\b/.test(
+    normalized
+  );
 
+  const rawClauses = isSinglePhraseWithY
+    ? [normalizedDecimalsInput]
+    : normalizedDecimalsInput
+        .split(/\s*(?:,|\n|\+|\sy\s)\s*/i)
+        .map((c) => c.trim())
+        .filter(Boolean);
+
+  const clauses = rawClauses.filter((c) => {
+    const intent = extractClauseIntent(c);
+    return extractMeaningfulTokens(intent.searchText || c).length > 0;
+  });
+
+  // Si es una sola consulta (sin múltiples productos), manejamos respuestas ricas de atributos (envase faltante, marca faltante, nota económica).
+  if (clauses.length <= 1) {
+    const singleClause = clauses[0] ?? trimmed;
+    const intent = extractClauseIntent(singleClause);
+    const cleanQuery = intent.searchText || singleClause;
+
+    if (extractMeaningfulTokens(cleanQuery).length > 0) {
+      const strictRes = strictSearchCatalog(cleanQuery, 6);
+
+      // Caso A: Combinación tipo + envase inexistente (ej. "whisky en lata" o "cacique en lata")
+      if (strictRes.missingEnvaseCombination) {
+        const { subjectLabel, requestedEnvase, availableEnvases, alternatives } =
+          strictRes.missingEnvaseCombination;
+        const reqEnvLabel = ENVASE_DISPLAY_LABELS[requestedEnvase];
+        const availLabels = availableEnvases.map((e) => `*${ENVASE_DISPLAY_LABELS[e]}*`).join(" o ");
+
+        return {
+          updatedCart: workingCart,
+          updatedContext: { lastProducts: alternatives },
+          botMessage: {
+            id: createId(),
+            sender: "bot",
+            timestamp: Date.now(),
+            text: `*${subjectLabel}* no viene en *${reqEnvLabel}* en nuestro catálogo; actualmente está disponible en ${availLabels}:\n\n${formatRepresentativeSummaryLines(
+              alternatives
+            )}`,
+            products: alternatives.map((item) => ({
+              item,
+              defaultMode: item.cantidadCaja <= 1 ? "unidad" : intent.mode,
+              defaultQuantity: intent.quantity,
+            })),
+            chips: getDefaultChips(workingCart.length > 0),
+          },
+        };
+      }
+
+      // Caso B: Pidió marca inexistente dentro de una categoría real (ej. "cerveza regional", "ron diplomatico")
+      if (strictRes.missingBrandInTipo) {
+        const tipoLabel = TYPE_DISPLAY_LABELS[strictRes.missingBrandInTipo];
+        const alts = strictRes.items;
+        const parts: string[] = [
+          `No tenemos esa marca exacta en lista ahora mismo, pero estas son las opciones disponibles en *${tipoLabel}* (${catalog.lista}):\n\n${formatRepresentativeSummaryLines(
+            alts
+          )}`,
+        ];
+        if (strictRes.totalMatches > alts.length) {
+          parts.push("¿Buscas alguna otra marca o presupuesto en particular?");
+        }
+        return {
+          updatedCart: workingCart,
+          updatedContext: { lastProducts: alts },
+          botMessage: {
+            id: createId(),
+            sender: "bot",
+            timestamp: Date.now(),
+            text: parts.join("\n\n"),
+            products: alts.map((item) => ({
+              item,
+              defaultMode: item.cantidadCaja <= 1 ? "unidad" : intent.mode,
+              defaultQuantity: intent.quantity,
+            })),
+            chips: getDefaultChips(workingCart.length > 0),
+          },
+        };
+      }
+
+      // Caso C: Coincidencias válidas estrictas
+      if (strictRes.items.length > 0) {
+        const matches = strictRes.items;
+        const topMatch = matches[0];
+        const shouldAutoAdd =
+          (intent.hasExplicitOrderVerb || (intent.hasExplicitQuantity && !intent.hasPriceInquiry)) &&
+          matches.length === 1 &&
+          topMatch.hasValidPrice;
+
+        if (shouldAutoAdd) {
+          workingCart = mergeIntoCart(workingCart, topMatch, intent.mode, intent.quantity);
+          const effectiveMode = topMatch.cantidadCaja <= 1 ? "unidad" : intent.mode;
+          const unitPrice = effectiveMode === "caja" ? topMatch.precioCaja : topMatch.precioUnidad;
+          const modeText =
+            effectiveMode === "caja" ? `caja (x${topMatch.cantidadCaja})` : "unidad";
+          const summary = buildQuoteSummary(workingCart);
+
+          const textBlocks: string[] = [];
+          if (operationalQuery) textBlocks.push(operationalQuery.reply);
+          textBlocks.push(
+            `Agregué a tu cotización:\n• ${intent.quantity} x *${formatProductTitle(
+              topMatch.descripcion
+            )}* (${modeText}) — ${formatUsd(unitPrice * intent.quantity)}`
+          );
+
+          return {
+            updatedCart: workingCart,
+            updatedContext: { lastProducts: [topMatch], lastMode: effectiveMode },
+            botMessage: {
+              id: createId(),
+              sender: "bot",
+              timestamp: Date.now(),
+              text: textBlocks.join("\n\n"),
+              quoteSummary: summary,
+              chips: getDefaultChips(true),
+            },
+          };
+        }
+
+        const segments: string[] = [];
+        if (operationalQuery) segments.push(operationalQuery.reply);
+        if (strictRes.compoundClarification) segments.push(strictRes.compoundClarification);
+
+        if (matches.length === 1) {
+          const only = matches[0];
+          const niceName = formatProductTitle(only.descripcion);
+          if (!only.hasValidPrice) {
+            segments.push(
+              `Tenemos *${niceName}* en catálogo, con precio sujeto a consulta directa. Puedes consultarlo abajo por WhatsApp:`
+            );
+          } else if (only.cantidadCaja > 1) {
+            segments.push(
+              `Sí, disponible *${niceName}*:\n• *Caja (x${only.cantidadCaja}):* ${formatUsd(
+                only.precioCaja
+              )} (${formatUsd(only.precioUnidad)} c/u)\n\nSi deseas agregarlo a tu pedido, ajusta la cantidad abajo:`
+            );
+          } else {
+            segments.push(
+              `Sí, disponible *${niceName}* a *${formatUsd(only.precioUnidad)}* la unidad. Puedes agregarlo abajo si deseas armar pedido:`
+            );
+          }
+        } else {
+          const header = strictRes.isRepresentativeSlice
+            ? `En *${
+                strictRes.requestedTipo ? TYPE_DISPLAY_LABELS[strictRes.requestedTipo] : "el catálogo"
+              }* tenemos ${strictRes.totalMatches} opciones. Te muestro ${
+                matches.length
+              } representativas de menor a mayor precio:`
+            : `Opciones disponibles (${catalog.lista}):`;
+          segments.push(`${header}\n\n${formatRepresentativeSummaryLines(matches)}`);
+          if (strictRes.secondaryNote) segments.push(strictRes.secondaryNote);
+          if (strictRes.isRepresentativeSlice) {
+            segments.push("¿Buscas alguna marca o presupuesto en particular?");
+          }
+        }
+
+        return {
+          updatedCart: workingCart,
+          updatedContext: {
+            lastProducts: matches,
+            lastMode: intent.mode,
+          },
+          botMessage: {
+            id: createId(),
+            sender: "bot",
+            timestamp: Date.now(),
+            text: segments.join("\n\n"),
+            products: matches.map((item) => ({
+              item,
+              defaultMode: item.cantidadCaja <= 1 ? "unidad" : intent.mode,
+              defaultQuantity: intent.quantity,
+            })),
+            chips: getDefaultChips(workingCart.length > 0),
+          },
+        };
+      }
+    }
+  }
+
+  // Caso D: Múltiples cláusulas (ej. "2 cajas de Cacique 0.75 y 1 Polar lata")
   const addedDescriptions: string[] = [];
   const suggestedMap = new Map<string, SuggestedProductAction>();
   const unresolvedClauses: string[] = [];
   let hadPriceInquiry = PRICE_INQUIRY_REGEX.test(normalized);
+  let fallbackCategoryHint: string | null = null;
 
   for (const clause of clauses.length > 0 ? clauses : [trimmed]) {
     const {
@@ -844,7 +1177,12 @@ export function processAssistantMessage(
     const matches = searchCatalogItems(cleanQuery, 6);
 
     if (matches.length === 0) {
-      unresolvedClauses.push(clause);
+      const catHint = findCategoryMention(cleanQuery);
+      if (catHint && !fallbackCategoryHint) {
+        fallbackCategoryHint = catHint;
+      } else {
+        unresolvedClauses.push(clause);
+      }
       continue;
     }
 
@@ -880,33 +1218,22 @@ export function processAssistantMessage(
 
   if (addedDescriptions.length > 0 || suggestedProducts.length > 0) {
     const segments: string[] = [];
+    if (operationalQuery) {
+      segments.push(operationalQuery.reply);
+    }
     if (addedDescriptions.length > 0) {
       segments.push(`Agregué a tu cotización:\n${addedDescriptions.join("\n")}`);
     }
     if (suggestedProducts.length > 0) {
-      if (suggestedProducts.length === 1) {
-        const only = suggestedProducts[0].item;
-        const niceName = formatProductTitle(only.descripcion);
-        if (!only.hasValidPrice) {
-          segments.push(
-            `Tenemos *${niceName}* en catálogo, con precio sujeto a consulta directa. Puedes consultarlo abajo por WhatsApp:`
-          );
-        } else if (only.cantidadCaja > 1) {
-          segments.push(
-            `Sí, disponible *${niceName}*:\n• *Caja (x${only.cantidadCaja}):* ${formatUsd(only.precioCaja)} (${formatUsd(only.precioUnidad)} c/u)\n\nSi deseas agregarlo a tu pedido, ajusta la cantidad abajo:`
-          );
-        } else {
-          segments.push(
-            `Sí, disponible *${niceName}* a *${formatUsd(only.precioUnidad)}* la unidad. Puedes agregarlo abajo si deseas armar pedido:`
-          );
-        }
-      } else {
-        segments.push(
-          hadPriceInquiry
-            ? `Sí, tenemos estas opciones disponibles (${catalog.lista}). Puedes revisar caja o unidad y agregarlas si deseas armar tu pedido:`
-            : "Encontré estas opciones disponibles. Revisa el precio por caja/unidad o agrégalas con un toque:"
-        );
-      }
+      segments.push(
+        hadPriceInquiry
+          ? `Opciones disponibles (${catalog.lista}):\n\n${formatRepresentativeSummaryLines(
+              suggestedProducts.map((s) => s.item)
+            )}`
+          : `Encontré estas opciones disponibles:\n\n${formatRepresentativeSummaryLines(
+              suggestedProducts.map((s) => s.item)
+            )}`
+      );
     }
     if (unresolvedClauses.length > 0 && (addedDescriptions.length > 0 || suggestedProducts.length > 0)) {
       segments.push(
@@ -936,7 +1263,55 @@ export function processAssistantMessage(
     };
   }
 
-  // 8. Fallback claro cuando no hubo coincidencia, con consulta directa etiquetada
+  // 8. Si preguntó por una marca no disponible dentro de una categoría conocida (ej: "cerveza regional")
+  const catFallback = fallbackCategoryHint ?? findCategoryMention(trimmed);
+  if (catFallback) {
+    const page = getItemsByCategory(catFallback, 6, 0);
+    if (page.items.length > 0) {
+      return {
+        updatedCart: workingCart,
+        updatedContext: {
+          lastProducts: page.items,
+          lastCategory: catFallback,
+          lastCategoryOffset: 0,
+        },
+        botMessage: {
+          id: createId(),
+          sender: "bot",
+          timestamp: Date.now(),
+          text: `No tenemos esa marca exacta en lista ahora mismo, pero estas son las opciones disponibles en *${catFallback}* (${catalog.lista}):`,
+          products: page.items.map((item) => ({
+            item,
+            defaultMode: item.cantidadCaja > 1 ? "caja" : "unidad",
+            defaultQuantity: 1,
+          })),
+          inlineOptions: page.hasMore ? [{ label: "Ver más opciones", query: "Ver más" }] : undefined,
+          chips: getDefaultChips(workingCart.length > 0),
+        },
+      };
+    }
+  }
+
+  // 9. Fallback claro cuando no hubo coincidencia, evitando respuestas aleatorias
+  const looksLikeOffTopicChatter =
+    /\b(chiste|clima|tiempo|lluvia|futbol|partido|musica|cancion|amor|novia|novio|sueno|hambre|dormir|jaja|jeje|xd)\b/.test(
+      normalized
+    ) || extractMeaningfulTokens(trimmed).length === 0;
+
+  if (looksLikeOffTopicChatter) {
+    return {
+      updatedCart: workingCart,
+      updatedContext: context,
+      botMessage: {
+        id: createId(),
+        sender: "bot",
+        timestamp: Date.now(),
+        text: `Por aquí te atiendo exclusivamente con precios, disponibilidad, horarios, pagos y pedidos de *${BUSINESS_CONFIG.name}*. ¿Qué producto o dato de la tienda quieres consultar?`,
+        chips: getDefaultChips(workingCart.length > 0),
+      },
+    };
+  }
+
   return {
     updatedCart: workingCart,
     updatedContext: context,
@@ -944,7 +1319,7 @@ export function processAssistantMessage(
       id: createId(),
       sender: "bot",
       timestamp: Date.now(),
-      text: `No encontré *"${trimmed}"* en la lista actual.\n\nPrueba escribiendo solo la marca (ej. *Cacique*, *Polar*, *Cartujo*, *Buchanan's*, *Caroreña*), explora las categorías o consúltanos directo si buscas una presentación especial:`,
+      text: `No encontré *"${trimmed}"* en la lista actual.\n\nPrueba escribiendo solo la marca (ej. *Cacique*, *Polar*, *Zulia*, *Cartujo*, *Buchanan's*), explora las categorías o consúltanos directo si buscas una presentación especial:`,
       directAction: {
         label: "Consultar disponibilidad por WhatsApp",
         url: buildTaggedWhatsAppUrl(

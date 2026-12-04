@@ -1,10 +1,55 @@
 // Contratos de tipos para el catálogo desacoplado, cotizaciones y conversación del asistente.
 
+export type ProductType =
+  | "cerveza"
+  | "bebida_ice"
+  | "agua"
+  | "soda"
+  | "energizante"
+  | "malta"
+  | "ron"
+  | "licor_de_ron"
+  | "whisky"
+  | "licor_de_whisky"
+  | "licor_de_brandy"
+  | "aguardiente"
+  | "anis"
+  | "cocuy"
+  | "vino"
+  | "sangria"
+  | "espumante"
+  | "vodka"
+  | "ginebra"
+  | "tequila"
+  | "licor_de_agave"
+  | "crema"
+  | "licor_dulce"
+  | "mezclador"
+  | "cigarro"
+  | "chocolate"
+  | "cafe"
+  | "condimento"
+  | "caramelo"
+  | "otro";
+
+export type ProductEnvase =
+  | "lata"
+  | "botella"
+  | "botella_retornable"
+  | "cajetilla"
+  | "empaque"
+  | "otro";
+
 export interface RawAssistantProduct {
   descripcion: string;
   precio_unidad: number;
   cantidad_caja: number;
   precio_caja: number;
+  tipo_producto: ProductType;
+  envase: ProductEnvase;
+  tamano: string;
+  marca: string;
+  es_puro: boolean;
 }
 
 export interface RawAssistantCategory {
@@ -32,6 +77,11 @@ export interface AssistantItem {
   normalizedText: string;
   tokens: string[];
   normalizedCategory: string;
+  tipoProducto: ProductType;
+  envase: ProductEnvase;
+  tamano: string;
+  marca: string;
+  esPuro: boolean;
   productId?: number;
   imagenUrl?: string;
 }

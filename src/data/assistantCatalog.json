@@ -6,355 +6,2645 @@
   "moneda": "USD",
   "categorias": [
     {
-      "categoria": "AGUARDIENTES",
+      "categoria": "CERVEZAS",
       "productos": [
-        { "descripcion": "ANTIOQUEÑO ANISADO / SIN AZUCAR 0.75L.", "precio_unidad": 4.90, "cantidad_caja": 12, "precio_caja": 58.80 },
-        { "descripcion": "ANTIOQUEÑO PREMIUM", "precio_unidad": 9.98, "cantidad_caja": 6, "precio_caja": 59.88 },
-        { "descripcion": "CALICANTO 30° 0.70L.", "precio_unidad": 2.49, "cantidad_caja": 12, "precio_caja": 29.88 },
-        { "descripcion": "CALICANTO 30° 1L.", "precio_unidad": 3.85, "cantidad_caja": 12, "precio_caja": 46.20 },
-        { "descripcion": "DON TICO ANISADO 0.35L.", "precio_unidad": 1.26, "cantidad_caja": 24, "precio_caja": 30.24 },
-        { "descripcion": "DON TICO ANISADO 1.20L.", "precio_unidad": 2.94, "cantidad_caja": 12, "precio_caja": 35.28 },
-        { "descripcion": "DON TICO ANISADO 1L.", "precio_unidad": 2.52, "cantidad_caja": 12, "precio_caja": 30.24 },
-        { "descripcion": "DON TICO ESPECIAL 0.70L.", "precio_unidad": 4.16, "cantidad_caja": 12, "precio_caja": 49.92 },
-        { "descripcion": "EL CHAMA 0.35L.", "precio_unidad": 2.45, "cantidad_caja": 24, "precio_caja": 58.80 },
-        { "descripcion": "EL CHAMA 1L.", "precio_unidad": 4.52, "cantidad_caja": 12, "precio_caja": 54.24 },
-        { "descripcion": "EL RECORD ANISADO 1L", "precio_unidad": 2.74, "cantidad_caja": 12, "precio_caja": 32.88 },
-        { "descripcion": "EL RECORD BLANCO 1L.", "precio_unidad": 2.52, "cantidad_caja": 12, "precio_caja": 30.24 },
-        { "descripcion": "LA PLATERA 0.35L.", "precio_unidad": 2.72, "cantidad_caja": 24, "precio_caja": 65.28 },
-        { "descripcion": "LA PLATERA 1L.", "precio_unidad": 4.36, "cantidad_caja": 12, "precio_caja": 52.32 },
-        { "descripcion": "LA PLATERA 1L. PROMO 4 CAJAS OBSQ. 1 BOT", "precio_unidad": 4.25, "cantidad_caja": 48, "precio_caja": 204.00 },
-        { "descripcion": "LOMA ALTA 1L", "precio_unidad": 3.65, "cantidad_caja": 12, "precio_caja": 43.80 },
-        { "descripcion": "NEVADO 0.35L.", "precio_unidad": 1.90, "cantidad_caja": 24, "precio_caja": 45.60 },
-        { "descripcion": "NEVADO 0.70L", "precio_unidad": 2.78, "cantidad_caja": 12, "precio_caja": 33.36 },
-        { "descripcion": "NEVADO 1L.", "precio_unidad": 3.95, "cantidad_caja": 12, "precio_caja": 47.40 },
-        { "descripcion": "TAWALA 32° ANISADO 1L.", "precio_unidad": 2.62, "cantidad_caja": 12, "precio_caja": 31.44 }
+        {
+          "descripcion": "CERVEZA POLAR LATA 250ML",
+          "precio_unidad": 1.13,
+          "cantidad_caja": 24,
+          "precio_caja": 27.12,
+          "tipo_producto": "cerveza",
+          "envase": "lata",
+          "tamano": "250ml",
+          "marca": "Polar",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CERVEZA POLAR LATA 355ML",
+          "precio_unidad": 1.29,
+          "cantidad_caja": 24,
+          "precio_caja": 30.96,
+          "tipo_producto": "cerveza",
+          "envase": "lata",
+          "tamano": "355ml",
+          "marca": "Polar",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CERVEZA ZULIA X 10 CAJAS RETORNABLE",
+          "precio_unidad": 0.71,
+          "cantidad_caja": 36,
+          "precio_caja": 25.56,
+          "tipo_producto": "cerveza",
+          "envase": "botella_retornable",
+          "tamano": "estandar",
+          "marca": "Zulia",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CERVEZA ZULIA LATA 295ML.",
+          "precio_unidad": 1.13,
+          "cantidad_caja": 24,
+          "precio_caja": 27.12,
+          "tipo_producto": "cerveza",
+          "envase": "lata",
+          "tamano": "295ml",
+          "marca": "Zulia",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CERVEZA ZULIA RET 0.222ML.",
+          "precio_unidad": 0.72,
+          "cantidad_caja": 36,
+          "precio_caja": 25.92,
+          "tipo_producto": "cerveza",
+          "envase": "botella_retornable",
+          "tamano": "222ml",
+          "marca": "Zulia",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CERVEZA CARDENAL ULTRA",
+          "precio_unidad": 1.14,
+          "cantidad_caja": 24,
+          "precio_caja": 27.36,
+          "tipo_producto": "cerveza",
+          "envase": "lata",
+          "tamano": "estandar",
+          "marca": "Cardenal",
+          "es_puro": true
+        }
       ]
     },
     {
-      "categoria": "ANIS",
+      "categoria": "BEBIDAS ICE",
       "productos": [
-        { "descripcion": "ANIS BANDERA", "precio_unidad": 5.16, "cantidad_caja": 12, "precio_caja": 61.92 },
-        { "descripcion": "CARTUJO 0.35L.", "precio_unidad": 3.15, "cantidad_caja": 24, "precio_caja": 75.60 },
-        { "descripcion": "CARTUJO 1L", "precio_unidad": 6.33, "cantidad_caja": 12, "precio_caja": 75.96 },
-        { "descripcion": "RUMBERO NATURAL - AZUL 1L", "precio_unidad": 4.16, "cantidad_caja": 12, "precio_caja": 49.92 },
-        { "descripcion": "SIN RODEO 1L.", "precio_unidad": 3.91, "cantidad_caja": 12, "precio_caja": 46.92 }
+        {
+          "descripcion": "BREEZE ICE - GUARANA - YUZU - GRAPEFRUIT",
+          "precio_unidad": 3.69,
+          "cantidad_caja": 24,
+          "precio_caja": 88.56,
+          "tipo_producto": "bebida_ice",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Breeze",
+          "es_puro": false
+        },
+        {
+          "descripcion": "BAJO 0 ICE 250ML PROMO",
+          "precio_unidad": 1.4,
+          "cantidad_caja": 24,
+          "precio_caja": 33.6,
+          "tipo_producto": "bebida_ice",
+          "envase": "lata",
+          "tamano": "250ml",
+          "marca": "Bajo 0",
+          "es_puro": false
+        }
       ]
     },
     {
-      "categoria": "CERVEZAS AGUA",
+      "categoria": "AGUAS",
       "productos": [
-        { "descripcion": "BREEZE ICE - GUARANA - YUZU - GRAPEFRUIT", "precio_unidad": 3.69, "cantidad_caja": 24, "precio_caja": 88.56 },
-        { "descripcion": "BAJO 0 ICE 250ML PROMO", "precio_unidad": 1.40, "cantidad_caja": 24, "precio_caja": 33.60 },
-        { "descripcion": "CERVEZA POLAR LATA 250ML", "precio_unidad": 1.13, "cantidad_caja": 24, "precio_caja": 27.12 },
-        { "descripcion": "CERVEZA POLAR LATA 355ML", "precio_unidad": 1.29, "cantidad_caja": 24, "precio_caja": 30.96 },
-        { "descripcion": "CERVEZA ZULIA X 10 CAJAS RETORNABLE", "precio_unidad": 0.71, "cantidad_caja": 36, "precio_caja": 25.56 },
-        { "descripcion": "CERVEZA ZULIA LATA 295ML.", "precio_unidad": 1.13, "cantidad_caja": 24, "precio_caja": 27.12 },
-        { "descripcion": "CERVEZA ZULIA RET 0.222ML.", "precio_unidad": 0.72, "cantidad_caja": 36, "precio_caja": 25.92 },
-        { "descripcion": "AGUA BIENESTAR 330ML.", "precio_unidad": 0.53, "cantidad_caja": 16, "precio_caja": 8.48 },
-        { "descripcion": "AGUA BIENESTAR 600ML.", "precio_unidad": 0.68, "cantidad_caja": 16, "precio_caja": 10.88 },
-        { "descripcion": "CERVEZA CARDENAL ULTRA", "precio_unidad": 1.14, "cantidad_caja": 24, "precio_caja": 27.36 }
+        {
+          "descripcion": "AGUA BIENESTAR 330ML.",
+          "precio_unidad": 0.53,
+          "cantidad_caja": 16,
+          "precio_caja": 8.48,
+          "tipo_producto": "agua",
+          "envase": "botella",
+          "tamano": "330ml",
+          "marca": "Bienestar",
+          "es_puro": true
+        },
+        {
+          "descripcion": "AGUA BIENESTAR 600ML.",
+          "precio_unidad": 0.68,
+          "cantidad_caja": 16,
+          "precio_caja": 10.88,
+          "tipo_producto": "agua",
+          "envase": "botella",
+          "tamano": "600ml",
+          "marca": "Bienestar",
+          "es_puro": true
+        }
       ]
     },
     {
-      "categoria": "CIGARROS",
+      "categoria": "SODAS",
       "productos": [
-        { "descripcion": "BELMONT 10", "precio_unidad": 1.57, "cantidad_caja": 12, "precio_caja": 18.84 },
-        { "descripcion": "BELMONT 20", "precio_unidad": 3.03, "cantidad_caja": 10, "precio_caja": 30.30 },
-        { "descripcion": "LUCKY STRIKE - NOVA - COSMIC", "precio_unidad": 3.47, "cantidad_caja": 10, "precio_caja": 34.70 },
-        { "descripcion": "LUCKY STRIKE RED", "precio_unidad": 3.21, "cantidad_caja": 10, "precio_caja": 32.10 },
-        { "descripcion": "CONSUL", "precio_unidad": 1.52, "cantidad_caja": 10, "precio_caja": 15.20 }
+        {
+          "descripcion": "SODA 9° 200 ML",
+          "precio_unidad": 1.1,
+          "cantidad_caja": 12,
+          "precio_caja": 13.2,
+          "tipo_producto": "soda",
+          "envase": "botella",
+          "tamano": "200ml",
+          "marca": "9°",
+          "es_puro": true
+        },
+        {
+          "descripcion": "9° SODA TORONJA - GINGER - AGUAKINA",
+          "precio_unidad": 1.15,
+          "cantidad_caja": 24,
+          "precio_caja": 27.6,
+          "tipo_producto": "soda",
+          "envase": "lata",
+          "tamano": "estandar",
+          "marca": "9°",
+          "es_puro": true
+        }
       ]
     },
     {
-      "categoria": "COCUY",
+      "categoria": "ENERGIZANTES",
       "productos": [
-        { "descripcion": "DON EIAS COCUY DE PENCA REPOSADO 1L.", "precio_unidad": 2.39, "cantidad_caja": 12, "precio_caja": 28.68 },
-        { "descripcion": "DON ELIAS COCUY DE PENCA BLANCO 1L.", "precio_unidad": 2.39, "cantidad_caja": 12, "precio_caja": 28.68 },
-        { "descripcion": "COCUY LEAL 40 GRADOS 0.35L.", "precio_unidad": 1.85, "cantidad_caja": 24, "precio_caja": 44.40 },
-        { "descripcion": "COCUY LEAL 40 GRADOS 1L.", "precio_unidad": 3.79, "cantidad_caja": 12, "precio_caja": 45.48 },
-        { "descripcion": "COCUY LEAL 46 GRADOS 1L.", "precio_unidad": 4.00, "cantidad_caja": 12, "precio_caja": 48.00 },
-        { "descripcion": "COCUY EL JIRAJARA 1L.", "precio_unidad": 3.10, "cantidad_caja": 12, "precio_caja": 37.20 }
-      ]
-    },
-    {
-      "categoria": "CREMAS",
-      "productos": [
-        { "descripcion": "CREMA DE RON BARRICA 0.70L.", "precio_unidad": 14.30, "cantidad_caja": 1, "precio_caja": 14.30 },
-        { "descripcion": "CREMA BAILEYS IRISH 0.75L.", "precio_unidad": 34.75, "cantidad_caja": 1, "precio_caja": 34.75 },
-        { "descripcion": "CREMA DE AMARULA - VAINILLA - COFFEE 0.75L.", "precio_unidad": 26.50, "cantidad_caja": 1, "precio_caja": 26.50 },
-        { "descripcion": "ELIODORO GONZALEZ 0.75L.", "precio_unidad": 15.50, "cantidad_caja": 12, "precio_caja": 186.00 },
-        { "descripcion": "PONCHE CREMA DON CHUCHO 0.70L.", "precio_unidad": 9.99, "cantidad_caja": 12, "precio_caja": 119.88 },
-        { "descripcion": "PONCHE CREMA NATAL 0.70L.", "precio_unidad": 13.25, "cantidad_caja": 6, "precio_caja": 79.50 }
-      ]
-    },
-    {
-      "categoria": "ENERGIZANTES Y SODAS",
-      "productos": [
-        { "descripcion": "GATORADE MANDARINA- MORA- FRUTAS T.", "precio_unidad": 2.18, "cantidad_caja": 6, "precio_caja": 13.08 },
-        { "descripcion": "SODA 9° 200 ML", "precio_unidad": 1.10, "cantidad_caja": 12, "precio_caja": 13.20 }
-      ]
-    },
-    {
-      "categoria": "ESPUMANTE",
-      "productos": [
-        { "descripcion": "ALEXANDER DEMI-SEC 0.75L", "precio_unidad": 8.80, "cantidad_caja": 12, "precio_caja": 105.60 },
-        { "descripcion": "LA ESPAÑOLA MANZANA 0.75L.", "precio_unidad": 8.00, "cantidad_caja": 12, "precio_caja": 96.00 },
-        { "descripcion": "TENTACION DE MANZANA", "precio_unidad": 6.62, "cantidad_caja": 12, "precio_caja": 79.44 }
-      ]
-    },
-    {
-      "categoria": "GINEBRAS",
-      "productos": [
-        { "descripcion": "GORDON'S 0,70L.", "precio_unidad": 10.98, "cantidad_caja": 12, "precio_caja": 131.76 },
-        { "descripcion": "OLD TOM 035L.", "precio_unidad": 6.32, "cantidad_caja": 24, "precio_caja": 151.68 },
-        { "descripcion": "OLD TOM 1L.", "precio_unidad": 12.90, "cantidad_caja": 12, "precio_caja": 154.80 },
-        { "descripcion": "TANQUERAY 0,75L.", "precio_unidad": 33.69, "cantidad_caja": 1, "precio_caja": 33.69 },
-        { "descripcion": "WELLINGTON 0.70L.", "precio_unidad": 9.90, "cantidad_caja": 1, "precio_caja": 9.90 }
-      ]
-    },
-    {
-      "categoria": "LICORES DULCES",
-      "productos": [
-        { "descripcion": "ARANSHE LICOR DE NARANJA 0.75L.", "precio_unidad": 7.20, "cantidad_caja": 6, "precio_caja": 43.20 },
-        { "descripcion": "CANELA RAMILLETE 1L.", "precio_unidad": 5.80, "cantidad_caja": 12, "precio_caja": 69.60 },
-        { "descripcion": "FRANGELICO 1L.", "precio_unidad": 48.00, "cantidad_caja": 1, "precio_caja": 48.00 },
-        { "descripcion": "KAHLUA 1L.", "precio_unidad": 38.00, "cantidad_caja": 1, "precio_caja": 38.00 },
-        { "descripcion": "CURACAO AZUL OLIMPIA 0.70L.", "precio_unidad": 9.50, "cantidad_caja": 6, "precio_caja": 57.00 },
-        { "descripcion": "AMARETTO TOSCANA 0.70L.", "precio_unidad": 9.55, "cantidad_caja": 6, "precio_caja": 57.30 },
-        { "descripcion": "AMARETTO SINFONIA IMPORTADO 0.70L.", "precio_unidad": 18.31, "cantidad_caja": 6, "precio_caja": 109.86 }
-      ]
-    },
-    {
-      "categoria": "LICORES DE BRANDY",
-      "productos": [
-        { "descripcion": "CAVA 0.70L.", "precio_unidad": 16.43, "cantidad_caja": 12, "precio_caja": 197.16 },
-        { "descripcion": "CAVA 0.35L.", "precio_unidad": 10.30, "cantidad_caja": 24, "precio_caja": 247.20 },
-        { "descripcion": "CHEMINEAUD 0.35L.", "precio_unidad": 2.68, "cantidad_caja": 24, "precio_caja": 64.32 },
-        { "descripcion": "CHEMINEAUD 0.70L.", "precio_unidad": 4.99, "cantidad_caja": 12, "precio_caja": 59.88 },
-        { "descripcion": "CHEMINEAUD V.S.O.P. 0,70L.", "precio_unidad": 6.60, "cantidad_caja": 12, "precio_caja": 79.20 },
-        { "descripcion": "DON DIEGO 0.35L.", "precio_unidad": 2.71, "cantidad_caja": 24, "precio_caja": 65.04 },
-        { "descripcion": "DON DIEGO 0.70L.", "precio_unidad": 4.20, "cantidad_caja": 12, "precio_caja": 50.40 },
-        { "descripcion": "DON DIEGO 1L.", "precio_unidad": 5.30, "cantidad_caja": 12, "precio_caja": 63.60 },
-        { "descripcion": "LABRADOR 0.35L.", "precio_unidad": 2.62, "cantidad_caja": 24, "precio_caja": 62.88 },
-        { "descripcion": "LABRADOR 0.70L.", "precio_unidad": 4.22, "cantidad_caja": 12, "precio_caja": 50.64 },
-        { "descripcion": "LABRADOR 1L.", "precio_unidad": 5.25, "cantidad_caja": 12, "precio_caja": 63.00 },
-        { "descripcion": "PEDRO I 0.70L.", "precio_unidad": 3.30, "cantidad_caja": 12, "precio_caja": 39.60 }
-      ]
-    },
-    {
-      "categoria": "LICORES DE RON",
-      "productos": [
-        { "descripcion": "029 DORADO 1L.", "precio_unidad": 2.61, "cantidad_caja": 12, "precio_caja": 31.32 },
-        { "descripcion": "CARTA ROJA 1L.", "precio_unidad": 5.49, "cantidad_caja": 12, "precio_caja": 65.88 },
-        { "descripcion": "CHAPARON 1.20L.", "precio_unidad": 2.93, "cantidad_caja": 12, "precio_caja": 35.16 },
-        { "descripcion": "CINCO ESTRELLAS 0.35L.", "precio_unidad": 2.10, "cantidad_caja": 24, "precio_caja": 50.40 },
-        { "descripcion": "CINCO ESTRELLAS 1L.", "precio_unidad": 4.50, "cantidad_caja": 12, "precio_caja": 54.00 },
-        { "descripcion": "CINCO ESTRELLAS BLANCO 0.70L", "precio_unidad": 3.89, "cantidad_caja": 12, "precio_caja": 46.68 },
-        { "descripcion": "CINCO ESTRELLAS BLANCO 1L.", "precio_unidad": 4.86, "cantidad_caja": 12, "precio_caja": 58.32 },
-        { "descripcion": "DRAGON B.E.S. 1L.", "precio_unidad": 2.69, "cantidad_caja": 12, "precio_caja": 32.28 },
-        { "descripcion": "EL RUMBERO 1L.", "precio_unidad": 2.48, "cantidad_caja": 12, "precio_caja": 29.76 },
-        { "descripcion": "ERRE-P 1L.", "precio_unidad": 1.85, "cantidad_caja": 12, "precio_caja": 22.20 },
-        { "descripcion": "ESTELAR ESCUDO DORADO", "precio_unidad": 5.15, "cantidad_caja": 12, "precio_caja": 61.80 },
-        { "descripcion": "MACONDO 1L.", "precio_unidad": 4.20, "cantidad_caja": 12, "precio_caja": 50.40 },
-        { "descripcion": "MACONDO XO 0.70L.", "precio_unidad": 4.57, "cantidad_caja": 6, "precio_caja": 27.42 },
-        { "descripcion": "MAGISTRAL 1L.", "precio_unidad": 3.55, "cantidad_caja": 12, "precio_caja": 42.60 },
-        { "descripcion": "PIKARON LICOR DE RON 0.35L.", "precio_unidad": 1.26, "cantidad_caja": 24, "precio_caja": 30.24 },
-        { "descripcion": "PIKARON LICOR DE RON 1L.", "precio_unidad": 2.47, "cantidad_caja": 12, "precio_caja": 29.64 },
-        { "descripcion": "POPEYE 1L.", "precio_unidad": 2.35, "cantidad_caja": 12, "precio_caja": 28.20 },
-        { "descripcion": "ROMANO 1L.", "precio_unidad": 1.96, "cantidad_caja": 12, "precio_caja": 23.52 },
-        { "descripcion": "ROMANO 1L. PROMO 4 CAJAS", "precio_unidad": 1.92, "cantidad_caja": 48, "precio_caja": 92.16 },
-        { "descripcion": "RONALDO 0.35L.", "precio_unidad": 1.35, "cantidad_caja": 24, "precio_caja": 32.40 },
-        { "descripcion": "RONALDO 1L.", "precio_unidad": 2.69, "cantidad_caja": 12, "precio_caja": 32.28 },
-        { "descripcion": "RONQUITO 0.35L", "precio_unidad": 2.45, "cantidad_caja": 24, "precio_caja": 58.80 },
-        { "descripcion": "RONQUITO 1L.", "precio_unidad": 4.91, "cantidad_caja": 12, "precio_caja": 58.92 },
-        { "descripcion": "RUMBARON 1L.", "precio_unidad": 4.63, "cantidad_caja": 12, "precio_caja": 55.56 },
-        { "descripcion": "SAN BENITO BEBIDA ESPIRITUOSA SECA 0.35L.", "precio_unidad": 1.25, "cantidad_caja": 24, "precio_caja": 30.00 },
-        { "descripcion": "SAN BENITO BEBIDA ESPIRITUOSA SECA 1L.", "precio_unidad": 2.46, "cantidad_caja": 12, "precio_caja": 29.52 },
-        { "descripcion": "SUPERIOR 1L.", "precio_unidad": 4.76, "cantidad_caja": 12, "precio_caja": 57.12 },
-        { "descripcion": "TAMANACO 0.35L.", "precio_unidad": 1.81, "cantidad_caja": 24, "precio_caja": 43.44 },
-        { "descripcion": "TAMANACO DORADO BLANCO 1L.", "precio_unidad": 3.55, "cantidad_caja": 12, "precio_caja": 42.60 },
-        { "descripcion": "TAWALA DORADO 1L.", "precio_unidad": 3.00, "cantidad_caja": 12, "precio_caja": 36.00 }
-      ]
-    },
-    {
-      "categoria": "MEZCLADORES",
-      "productos": [
-        { "descripcion": "9° SODA TORONJA - GINGER - AGUAKINA", "precio_unidad": 1.15, "cantidad_caja": 24, "precio_caja": 27.60 },
-        { "descripcion": "GRANADINA 0.70L.", "precio_unidad": 9.80, "cantidad_caja": 12, "precio_caja": 117.60 },
-        { "descripcion": "GRANADINA 350ML.", "precio_unidad": 3.98, "cantidad_caja": 1, "precio_caja": 3.98 },
-        { "descripcion": "JARABE DE FRESA-GOMA-FRAMBUESA 0.70L.", "precio_unidad": 9.80, "cantidad_caja": 12, "precio_caja": 117.60 },
-        { "descripcion": "NAIGUATA COCO 0.70L.", "precio_unidad": 6.10, "cantidad_caja": 12, "precio_caja": 73.20 },
-        { "descripcion": "COCONIS 0.70L.", "precio_unidad": 4.99, "cantidad_caja": 6, "precio_caja": 29.94 },
-        { "descripcion": "TRIPLE SEC TOSCANA 0.70L.", "precio_unidad": 9.60, "cantidad_caja": 6, "precio_caja": 57.60 }
-      ]
-    },
-    {
-      "categoria": "LICORES DE WHISKY",
-      "productos": [
-        { "descripcion": "COUNTRY CLUB 0.70L.", "precio_unidad": 6.13, "cantidad_caja": 12, "precio_caja": 73.56 },
-        { "descripcion": "ELITE 0.70L PROMO OBSEQUIO 1 CAJA 7UP", "precio_unidad": 3.99, "cantidad_caja": 12, "precio_caja": 47.88 },
-        { "descripcion": "GOLD MEMBER 0.70L.", "precio_unidad": 7.09, "cantidad_caja": 12, "precio_caja": 85.08 },
-        { "descripcion": "GRAN LORD 1L.", "precio_unidad": 5.25, "cantidad_caja": 12, "precio_caja": 63.00 },
-        { "descripcion": "GRAN LORD 035L.", "precio_unidad": 1.80, "cantidad_caja": 24, "precio_caja": 43.20 },
-        { "descripcion": "HIGHCLASS 0.70L.", "precio_unidad": 5.60, "cantidad_caja": 12, "precio_caja": 67.20 },
-        { "descripcion": "HUNTER 0.70L.", "precio_unidad": 4.16, "cantidad_caja": 12, "precio_caja": 49.92 },
-        { "descripcion": "JHON MASTER 0.70L.", "precio_unidad": 4.22, "cantidad_caja": 12, "precio_caja": 50.64 },
-        { "descripcion": "MANAGERS 0,70L.", "precio_unidad": 5.76, "cantidad_caja": 12, "precio_caja": 69.12 },
-        { "descripcion": "MANAGERS 1 L.", "precio_unidad": 7.10, "cantidad_caja": 12, "precio_caja": 85.20 },
-        { "descripcion": "OLD 63 0.70L.", "precio_unidad": 9.44, "cantidad_caja": 12, "precio_caja": 113.28 },
-        { "descripcion": "OLD LABEL 0.70L.", "precio_unidad": 5.60, "cantidad_caja": 12, "precio_caja": 67.20 },
-        { "descripcion": "OLD TRAFFORD 0.70L.", "precio_unidad": 4.82, "cantidad_caja": 12, "precio_caja": 57.84 },
-        { "descripcion": "PRESIDENT 0.70L.", "precio_unidad": 5.60, "cantidad_caja": 12, "precio_caja": 78.72 }
-      ]
-    },
-    {
-      "categoria": "RONES",
-      "productos": [
-        { "descripcion": "RON BARRICA 40 0.70L.", "precio_unidad": 12.86, "cantidad_caja": 6, "precio_caja": 77.16 },
-        { "descripcion": "RON BARRICA 80 0.70L.", "precio_unidad": 22.50, "cantidad_caja": 6, "precio_caja": 135.00 },
-        { "descripcion": "RON CACIQUE 0.75L.", "precio_unidad": 7.99, "cantidad_caja": 12, "precio_caja": 95.88 },
-        { "descripcion": "RON CACIQUE 1L", "precio_unidad": 10.80, "cantidad_caja": 9, "precio_caja": 97.20 },
-        { "descripcion": "RON CACIQUE 1.75L.", "precio_unidad": 13.90, "cantidad_caja": 6, "precio_caja": 83.40 },
-        { "descripcion": "RON CACIQUE 500 AÑOS 0.75L.", "precio_unidad": 11.99, "cantidad_caja": 12, "precio_caja": 143.88 },
-        { "descripcion": "RON CALAZAN ESPECIAL 2 AÑOS 0.70L.", "precio_unidad": 6.35, "cantidad_caja": 12, "precio_caja": 76.20 },
-        { "descripcion": "RON CALAZAN ESPECIAL BLANCO 0.75L.", "precio_unidad": 11.86, "cantidad_caja": 6, "precio_caja": 71.16 },
-        { "descripcion": "RON GRAN RESERVA 0.70L.", "precio_unidad": 9.90, "cantidad_caja": 6, "precio_caja": 59.40 },
-        { "descripcion": "RON GRAN RESERVA 1L.", "precio_unidad": 13.60, "cantidad_caja": 9, "precio_caja": 122.40 },
-        { "descripcion": "RON PAMPERO ESPECIAL 0.75L.", "precio_unidad": 10.16, "cantidad_caja": 12, "precio_caja": 121.92 },
-        { "descripcion": "RON PAMPERO SELECCION 1938 0.75L.", "precio_unidad": 17.15, "cantidad_caja": 6, "precio_caja": 102.90 },
-        { "descripcion": "RON SANTA TERESA 1796 SOLERA 0.70L.", "precio_unidad": 29.00, "cantidad_caja": 6, "precio_caja": 174.00 },
-        { "descripcion": "RON SANTA TERESA 1796 CACAO 0.70L.", "precio_unidad": 39.00, "cantidad_caja": 6, "precio_caja": 234.96 },
-        { "descripcion": "RON SANTA TERESA 1796 CAFÉ 0.70L.", "precio_unidad": 37.80, "cantidad_caja": 6, "precio_caja": 226.80 },
-        { "descripcion": "RON SANTA TERESA 1796 WHISKY SPEYSIDE 0,70L.", "precio_unidad": 37.00, "cantidad_caja": 6, "precio_caja": 222.00 },
-        { "descripcion": "RON SANTA TERESA BLANCO 0.70L.", "precio_unidad": 10.70, "cantidad_caja": 6, "precio_caja": 64.20 },
-        { "descripcion": "RON SANTA TERESA LINAJE 0.75L.", "precio_unidad": 17.00, "cantidad_caja": 6, "precio_caja": 102.00 },
-        { "descripcion": "RON CARUPANO 6 AÑOS 0.70L", "precio_unidad": 9.25, "cantidad_caja": 6, "precio_caja": 55.50 },
-        { "descripcion": "RON CARUPANO 12 AÑOS 0.70L", "precio_unidad": 15.35, "cantidad_caja": 6, "precio_caja": 92.10 },
-        { "descripcion": "RON CARUPANO 18 AÑOS 0.75L", "precio_unidad": 27.90, "cantidad_caja": 6, "precio_caja": 167.40 },
-        { "descripcion": "RON CARUPANO 21 AÑOS 0.75L", "precio_unidad": 38.20, "cantidad_caja": 6, "precio_caja": 229.20 }
-      ]
-    },
-    {
-      "categoria": "SANGRIAS",
-      "productos": [
-        { "descripcion": "CAROREÑA TINTA-BLANCA-ROSADA-TORONJA 1.75L.", "precio_unidad": 7.65, "cantidad_caja": 6, "precio_caja": 45.90 },
-        { "descripcion": "ATREVIDA TINTA 1.75L", "precio_unidad": 3.80, "cantidad_caja": 6, "precio_caja": 22.80 },
-        { "descripcion": "CARIBEÑA TINTA Y BLANCA 1,75L.", "precio_unidad": 4.78, "cantidad_caja": 6, "precio_caja": 28.68 },
-        { "descripcion": "CAROREÑA VERANO LATA TINTA- BLANCA 250ML.", "precio_unidad": 1.55, "cantidad_caja": 12, "precio_caja": 18.60 },
-        { "descripcion": "DON JULIAN 1.750L.", "precio_unidad": 6.28, "cantidad_caja": 6, "precio_caja": 37.68 },
-        { "descripcion": "LA DIOSA TINTA - DORADA 11° 1.75L.", "precio_unidad": 4.90, "cantidad_caja": 6, "precio_caja": 29.40 },
-        { "descripcion": "LA MAL CRIADA 1.75L.", "precio_unidad": 4.50, "cantidad_caja": 6, "precio_caja": 27.00 },
-        { "descripcion": "LA QUE MANDA TINTA-ROSADA-BLANCA 1.75L.", "precio_unidad": 5.00, "cantidad_caja": 6, "precio_caja": 30.00 },
-        { "descripcion": "LA TOXICA MANZANA - TINTA ROSADA 1.75L.", "precio_unidad": 3.90, "cantidad_caja": 6, "precio_caja": 23.40 },
-        { "descripcion": "MAL PORTADA LATA TINTA-ROSA- BLANCA 250ML", "precio_unidad": 1.38, "cantidad_caja": 24, "precio_caja": 33.12 },
-        { "descripcion": "MAL PORTADA TINTA - BLANCA - ROSADA 1.75L.", "precio_unidad": 4.80, "cantidad_caja": 6, "precio_caja": 28.80 },
-        { "descripcion": "MONUMENTAL 1.75L PROMO 4 CAJAS", "precio_unidad": 3.90, "cantidad_caja": 24, "precio_caja": 93.60 },
-        { "descripcion": "MONUMENTAL 1.75L.", "precio_unidad": 4.00, "cantidad_caja": 6, "precio_caja": 24.00 }
-      ]
-    },
-    {
-      "categoria": "TEQUILAS - LICORES DE AGAVE",
-      "productos": [
-        { "descripcion": "EL JIMADOR REPOSADO PROMOCION 0.75L", "precio_unidad": 35.00, "cantidad_caja": 1, "precio_caja": 35.00 },
-        { "descripcion": "CHIAPAS", "precio_unidad": 6.10, "cantidad_caja": 12, "precio_caja": 73.20 },
-        { "descripcion": "HERENCIA DE PLATA BLANCO 0.75L.", "precio_unidad": 64.00, "cantidad_caja": 1, "precio_caja": 64.00 },
-        { "descripcion": "DEL NORTE BLANCO / REPOSADO 0.70L.", "precio_unidad": 5.68, "cantidad_caja": 12, "precio_caja": 68.16 },
-        { "descripcion": "TEQUILA LOS CORRALES 0.75L.", "precio_unidad": 13.70, "cantidad_caja": 6, "precio_caja": 82.20 },
-        { "descripcion": "TEQUILA CUERVO REPOSADO 1L.", "precio_unidad": 29.55, "cantidad_caja": 6, "precio_caja": 177.30 }
-      ]
-    },
-    {
-      "categoria": "VINOS",
-      "productos": [
-        { "descripcion": "VINO DULCE KOSHER CALIFORNIANO 0.70L.", "precio_unidad": 19.99, "cantidad_caja": 1, "precio_caja": 19.99 },
-        { "descripcion": "VINO BARROCO 0.75L.", "precio_unidad": 7.33, "cantidad_caja": 12, "precio_caja": 87.96 },
-        { "descripcion": "VINO CASTEL GANDOLFO TINTO BLANCO 0.70L", "precio_unidad": 4.65, "cantidad_caja": 12, "precio_caja": 55.80 },
-        { "descripcion": "VINO DILEMA C/ S. - MALBEC - CHARDONNAY 0.75L", "precio_unidad": 7.35, "cantidad_caja": 6, "precio_caja": 44.10 },
-        { "descripcion": "VINO VINO CATAME", "precio_unidad": 14.00, "cantidad_caja": 6, "precio_caja": 84.00 },
-        { "descripcion": "VINO GRAN SANSON 0.75L.", "precio_unidad": 15.50, "cantidad_caja": 12, "precio_caja": 186.00 },
-        { "descripcion": "VINO LA SAGRADA FAMILIA TINTO - BLANCO 0.70", "precio_unidad": 6.55, "cantidad_caja": 12, "precio_caja": 78.60 },
-        { "descripcion": "VINO LA VINOTINTO ESPAÑOL 0.75L.", "precio_unidad": 6.99, "cantidad_caja": 6, "precio_caja": 41.94 },
-        { "descripcion": "VINO ROSARIO CABERNET S. MERLOT 0.75L.", "precio_unidad": 8.50, "cantidad_caja": 6, "precio_caja": 51.00 },
-        { "descripcion": "VINO SERA MERLOT TINTO 0.75L.", "precio_unidad": 10.00, "cantidad_caja": 6, "precio_caja": 60.00 },
-        { "descripcion": "VINO TALAMANCA 0.75L.", "precio_unidad": 8.75, "cantidad_caja": 6, "precio_caja": 52.50 },
-        { "descripcion": "VINO TINI BLANCO - TINTO 0.75L.", "precio_unidad": 8.70, "cantidad_caja": 6, "precio_caja": 52.20 },
-        { "descripcion": "VINO LICENCIOSO CABERNET S.", "precio_unidad": 10.83, "cantidad_caja": 6, "precio_caja": 64.98 }
+        {
+          "descripcion": "GATORADE MANDARINA- MORA- FRUTAS T.",
+          "precio_unidad": 2.18,
+          "cantidad_caja": 6,
+          "precio_caja": 13.08,
+          "tipo_producto": "energizante",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Gatorade",
+          "es_puro": true
+        }
       ]
     },
     {
       "categoria": "MALTAS",
       "productos": [
-        { "descripcion": "MALTA MORENA DESECHABLE 207ML", "precio_unidad": 0.53, "cantidad_caja": 24, "precio_caja": 12.72 },
-        { "descripcion": "MALTA MORENA LATA 250ML", "precio_unidad": 0.77, "cantidad_caja": 24, "precio_caja": 18.48 }
+        {
+          "descripcion": "MALTA MORENA DESECHABLE 207ML",
+          "precio_unidad": 0.53,
+          "cantidad_caja": 24,
+          "precio_caja": 12.72,
+          "tipo_producto": "malta",
+          "envase": "botella",
+          "tamano": "207ml",
+          "marca": "Malta Morena",
+          "es_puro": true
+        },
+        {
+          "descripcion": "MALTA MORENA LATA 250ML",
+          "precio_unidad": 0.77,
+          "cantidad_caja": 24,
+          "precio_caja": 18.48,
+          "tipo_producto": "malta",
+          "envase": "lata",
+          "tamano": "250ml",
+          "marca": "Malta Morena",
+          "es_puro": true
+        }
       ]
     },
     {
-      "categoria": "CHOCOLATES SUN SIN AZUCAR",
+      "categoria": "RONES",
       "productos": [
-        { "descripcion": "CHOCOLATES SUN 100 GR", "precio_unidad": 5.10, "cantidad_caja": 6, "precio_caja": 30.60 },
-        { "descripcion": "CHOCOLATES EDICION ESPECIAL", "precio_unidad": 5.15, "cantidad_caja": 6, "precio_caja": 30.90 },
-        { "descripcion": "CHOCOLATE SUN 50 GR", "precio_unidad": 3.15, "cantidad_caja": 6, "precio_caja": 18.90 }
+        {
+          "descripcion": "RON BARRICA 40 0.70L.",
+          "precio_unidad": 12.86,
+          "cantidad_caja": 6,
+          "precio_caja": 77.16,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Barrica",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON BARRICA 80 0.70L.",
+          "precio_unidad": 22.5,
+          "cantidad_caja": 6,
+          "precio_caja": 135,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Barrica",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CACIQUE 0.75L.",
+          "precio_unidad": 7.99,
+          "cantidad_caja": 12,
+          "precio_caja": 95.88,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Cacique",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CACIQUE 1L",
+          "precio_unidad": 10.8,
+          "cantidad_caja": 9,
+          "precio_caja": 97.2,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Cacique",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CACIQUE 1.75L.",
+          "precio_unidad": 13.9,
+          "cantidad_caja": 6,
+          "precio_caja": 83.4,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Cacique",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CACIQUE 500 AÑOS 0.75L.",
+          "precio_unidad": 11.99,
+          "cantidad_caja": 12,
+          "precio_caja": 143.88,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Cacique",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CALAZAN ESPECIAL 2 AÑOS 0.70L.",
+          "precio_unidad": 6.35,
+          "cantidad_caja": 12,
+          "precio_caja": 76.2,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Calazán",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CALAZAN ESPECIAL BLANCO 0.75L.",
+          "precio_unidad": 11.86,
+          "cantidad_caja": 6,
+          "precio_caja": 71.16,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Calazán",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON GRAN RESERVA 0.70L.",
+          "precio_unidad": 9.9,
+          "cantidad_caja": 6,
+          "precio_caja": 59.4,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Gran Reserva",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON GRAN RESERVA 1L.",
+          "precio_unidad": 13.6,
+          "cantidad_caja": 9,
+          "precio_caja": 122.4,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Gran Reserva",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON PAMPERO ESPECIAL 0.75L.",
+          "precio_unidad": 10.16,
+          "cantidad_caja": 12,
+          "precio_caja": 121.92,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Pampero",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON PAMPERO SELECCION 1938 0.75L.",
+          "precio_unidad": 17.15,
+          "cantidad_caja": 6,
+          "precio_caja": 102.9,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Pampero",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON SANTA TERESA 1796 SOLERA 0.70L.",
+          "precio_unidad": 29,
+          "cantidad_caja": 6,
+          "precio_caja": 174,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Santa Teresa",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON SANTA TERESA 1796 CACAO 0.70L.",
+          "precio_unidad": 39,
+          "cantidad_caja": 6,
+          "precio_caja": 234.96,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Santa Teresa",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON SANTA TERESA 1796 CAFÉ 0.70L.",
+          "precio_unidad": 37.8,
+          "cantidad_caja": 6,
+          "precio_caja": 226.8,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Santa Teresa",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON SANTA TERESA 1796 WHISKY SPEYSIDE 0,70L.",
+          "precio_unidad": 37,
+          "cantidad_caja": 6,
+          "precio_caja": 222,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Santa Teresa",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON SANTA TERESA BLANCO 0.70L.",
+          "precio_unidad": 10.7,
+          "cantidad_caja": 6,
+          "precio_caja": 64.2,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Santa Teresa",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON SANTA TERESA LINAJE 0.75L.",
+          "precio_unidad": 17,
+          "cantidad_caja": 6,
+          "precio_caja": 102,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Santa Teresa",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CARUPANO 6 AÑOS 0.70L",
+          "precio_unidad": 9.25,
+          "cantidad_caja": 6,
+          "precio_caja": 55.5,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Carúpano",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CARUPANO 12 AÑOS 0.70L",
+          "precio_unidad": 15.35,
+          "cantidad_caja": 6,
+          "precio_caja": 92.1,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Carúpano",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CARUPANO 18 AÑOS 0.75L",
+          "precio_unidad": 27.9,
+          "cantidad_caja": 6,
+          "precio_caja": 167.4,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Carúpano",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RON CARUPANO 21 AÑOS 0.75L",
+          "precio_unidad": 38.2,
+          "cantidad_caja": 6,
+          "precio_caja": 229.2,
+          "tipo_producto": "ron",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Carúpano",
+          "es_puro": true
+        }
       ]
     },
     {
-      "categoria": "VODKA",
+      "categoria": "LICORES DE RON",
       "productos": [
-        { "descripcion": "ABSOLUT 0.75L.", "precio_unidad": 19.25, "cantidad_caja": 1, "precio_caja": 19.25 },
-        { "descripcion": "BAJO 0: COCO - MANZANA - GUARANA- 0.70L.", "precio_unidad": 6.07, "cantidad_caja": 12, "precio_caja": 72.84 },
-        { "descripcion": "BAJO 0: FRUTAS SALVAJES - MARACUYA 0.70L.", "precio_unidad": 6.07, "cantidad_caja": 12, "precio_caja": 72.84 },
-        { "descripcion": "FINLANDIA 0.75L.", "precio_unidad": 17.50, "cantidad_caja": 1, "precio_caja": 17.50 },
-        { "descripcion": "GORDON'S: NATURAL-UVA-LIMON-CRANBERRY-PARCHIT", "precio_unidad": 10.98, "cantidad_caja": 12, "precio_caja": 131.76 },
-        { "descripcion": "RELATIVE 0.70L.", "precio_unidad": 5.50, "cantidad_caja": 1, "precio_caja": 5.50 },
-        { "descripcion": "SONNEMA 0.70L.", "precio_unidad": 8.90, "cantidad_caja": 6, "precio_caja": 53.40 },
-        { "descripcion": "WIMBLEDON 0.70L.", "precio_unidad": 4.00, "cantidad_caja": 12, "precio_caja": 48.00 },
-        { "descripcion": "STOLICHNAYA RUSSIAN VODKA 0.75L.", "precio_unidad": 25.50, "cantidad_caja": 6, "precio_caja": 153.00 }
+        {
+          "descripcion": "029 DORADO 1L.",
+          "precio_unidad": 2.61,
+          "cantidad_caja": 12,
+          "precio_caja": 31.32,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "029",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CARTA ROJA 1L.",
+          "precio_unidad": 5.49,
+          "cantidad_caja": 12,
+          "precio_caja": 65.88,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Carta Roja",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CHAPARON 1.20L.",
+          "precio_unidad": 2.93,
+          "cantidad_caja": 12,
+          "precio_caja": 35.16,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1.20L",
+          "marca": "Chaparrón",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CINCO ESTRELLAS 0.35L.",
+          "precio_unidad": 2.1,
+          "cantidad_caja": 24,
+          "precio_caja": 50.4,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Cinco Estrellas",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CINCO ESTRELLAS 1L.",
+          "precio_unidad": 4.5,
+          "cantidad_caja": 12,
+          "precio_caja": 54,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Cinco Estrellas",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CINCO ESTRELLAS BLANCO 0.70L",
+          "precio_unidad": 3.89,
+          "cantidad_caja": 12,
+          "precio_caja": 46.68,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Cinco Estrellas",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CINCO ESTRELLAS BLANCO 1L.",
+          "precio_unidad": 4.86,
+          "cantidad_caja": 12,
+          "precio_caja": 58.32,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Cinco Estrellas",
+          "es_puro": false
+        },
+        {
+          "descripcion": "DRAGON B.E.S. 1L.",
+          "precio_unidad": 2.69,
+          "cantidad_caja": 12,
+          "precio_caja": 32.28,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Dragón",
+          "es_puro": false
+        },
+        {
+          "descripcion": "EL RUMBERO 1L.",
+          "precio_unidad": 2.48,
+          "cantidad_caja": 12,
+          "precio_caja": 29.76,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Rumbero",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ERRE-P 1L.",
+          "precio_unidad": 1.85,
+          "cantidad_caja": 12,
+          "precio_caja": 22.2,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Erre-P",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ESTELAR ESCUDO DORADO",
+          "precio_unidad": 5.15,
+          "cantidad_caja": 12,
+          "precio_caja": 61.8,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Estelar",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MACONDO 1L.",
+          "precio_unidad": 4.2,
+          "cantidad_caja": 12,
+          "precio_caja": 50.4,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Macondo",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MACONDO XO 0.70L.",
+          "precio_unidad": 4.57,
+          "cantidad_caja": 6,
+          "precio_caja": 27.42,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Macondo",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MAGISTRAL 1L.",
+          "precio_unidad": 3.55,
+          "cantidad_caja": 12,
+          "precio_caja": 42.6,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Magistral",
+          "es_puro": false
+        },
+        {
+          "descripcion": "PIKARON LICOR DE RON 0.35L.",
+          "precio_unidad": 1.26,
+          "cantidad_caja": 24,
+          "precio_caja": 30.24,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Pikarón",
+          "es_puro": false
+        },
+        {
+          "descripcion": "PIKARON LICOR DE RON 1L.",
+          "precio_unidad": 2.47,
+          "cantidad_caja": 12,
+          "precio_caja": 29.64,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Pikarón",
+          "es_puro": false
+        },
+        {
+          "descripcion": "POPEYE 1L.",
+          "precio_unidad": 2.35,
+          "cantidad_caja": 12,
+          "precio_caja": 28.2,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Popeye",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ROMANO 1L.",
+          "precio_unidad": 1.96,
+          "cantidad_caja": 12,
+          "precio_caja": 23.52,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Romano",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ROMANO 1L. PROMO 4 CAJAS",
+          "precio_unidad": 1.92,
+          "cantidad_caja": 48,
+          "precio_caja": 92.16,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Romano",
+          "es_puro": false
+        },
+        {
+          "descripcion": "RONALDO 0.35L.",
+          "precio_unidad": 1.35,
+          "cantidad_caja": 24,
+          "precio_caja": 32.4,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Ronaldo",
+          "es_puro": false
+        },
+        {
+          "descripcion": "RONALDO 1L.",
+          "precio_unidad": 2.69,
+          "cantidad_caja": 12,
+          "precio_caja": 32.28,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Ronaldo",
+          "es_puro": false
+        },
+        {
+          "descripcion": "RONQUITO 0.35L",
+          "precio_unidad": 2.45,
+          "cantidad_caja": 24,
+          "precio_caja": 58.8,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Ronquito",
+          "es_puro": false
+        },
+        {
+          "descripcion": "RONQUITO 1L.",
+          "precio_unidad": 4.91,
+          "cantidad_caja": 12,
+          "precio_caja": 58.92,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Ronquito",
+          "es_puro": false
+        },
+        {
+          "descripcion": "RUMBARON 1L.",
+          "precio_unidad": 4.63,
+          "cantidad_caja": 12,
+          "precio_caja": 55.56,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Rumbarón",
+          "es_puro": false
+        },
+        {
+          "descripcion": "SAN BENITO BEBIDA ESPIRITUOSA SECA 0.35L.",
+          "precio_unidad": 1.25,
+          "cantidad_caja": 24,
+          "precio_caja": 30,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "San Benito",
+          "es_puro": false
+        },
+        {
+          "descripcion": "SAN BENITO BEBIDA ESPIRITUOSA SECA 1L.",
+          "precio_unidad": 2.46,
+          "cantidad_caja": 12,
+          "precio_caja": 29.52,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "San Benito",
+          "es_puro": false
+        },
+        {
+          "descripcion": "SUPERIOR 1L.",
+          "precio_unidad": 4.76,
+          "cantidad_caja": 12,
+          "precio_caja": 57.12,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Superior",
+          "es_puro": false
+        },
+        {
+          "descripcion": "TAMANACO 0.35L.",
+          "precio_unidad": 1.81,
+          "cantidad_caja": 24,
+          "precio_caja": 43.44,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Tamanaco",
+          "es_puro": false
+        },
+        {
+          "descripcion": "TAMANACO DORADO BLANCO 1L.",
+          "precio_unidad": 3.55,
+          "cantidad_caja": 12,
+          "precio_caja": 42.6,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Tamanaco",
+          "es_puro": false
+        },
+        {
+          "descripcion": "TAWALA DORADO 1L.",
+          "precio_unidad": 3,
+          "cantidad_caja": 12,
+          "precio_caja": 36,
+          "tipo_producto": "licor_de_ron",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Tawala",
+          "es_puro": false
+        }
       ]
     },
     {
       "categoria": "WHISKY",
       "productos": [
-        { "descripcion": "WHISKY BLACK LABEL 0.75L.", "precio_unidad": 35.80, "cantidad_caja": 1, "precio_caja": 35.80 },
-        { "descripcion": "WHISKY BLACK & WHITE 0.75L.", "precio_unidad": 14.60, "cantidad_caja": 1, "precio_caja": 14.60 },
-        { "descripcion": "WHISKY BLACK & WHITE PROMO 1L.", "precio_unidad": 17.59, "cantidad_caja": 1, "precio_caja": 17.59 },
-        { "descripcion": "WHISKY BUCHANAN'S 12 AÑOS PROMO 0.75L.", "precio_unidad": 36.99, "cantidad_caja": 1, "precio_caja": 36.99 },
-        { "descripcion": "WHISKY BUCHANAN'S 18 AÑOS 0.75L.", "precio_unidad": 111.00, "cantidad_caja": 1, "precio_caja": 111.00 },
-        { "descripcion": "WHISKY CATTOS PROMO 1L", "precio_unidad": 19.95, "cantidad_caja": 1, "precio_caja": 19.95 },
-        { "descripcion": "WHISKY CHIVAS REGAL 12 AÑOS 0.75L.", "precio_unidad": 40.00, "cantidad_caja": 1, "precio_caja": 40.00 },
-        { "descripcion": "WHISKY DEWAR'S 12 AÑOS 0.75L.", "precio_unidad": 35.25, "cantidad_caja": 1, "precio_caja": 35.25 },
-        { "descripcion": "WHISKY GOLDEN GLEN 0.70L.", "precio_unidad": 16.00, "cantidad_caja": 2, "precio_caja": 32.00 },
-        { "descripcion": "WHISKY GRANTS TRIPLE WOOD 12 AÑOS 0.75L.", "precio_unidad": 31.75, "cantidad_caja": 1, "precio_caja": 31.75 },
-        { "descripcion": "WHISKY GRANTS TRIPLE WOOD 8 AÑOS 0.75L.", "precio_unidad": 18.75, "cantidad_caja": 1, "precio_caja": 18.75 },
-        { "descripcion": "WHISKY MACALLAN SHERRY", "precio_unidad": 220.00, "cantidad_caja": 1, "precio_caja": 220.00 },
-        { "descripcion": "WHISKY OLD PARR 12 AÑOS 0.75L.", "precio_unidad": 31.85, "cantidad_caja": 1, "precio_caja": 31.85 },
-        { "descripcion": "WHISKY OLD PARR SILVER 0.75L.", "precio_unidad": 25.00, "cantidad_caja": 1, "precio_caja": 25.00 },
-        { "descripcion": "WHISKY SIR ALBERT 0.70L.", "precio_unidad": 12.25, "cantidad_caja": 1, "precio_caja": 12.25 },
-        { "descripcion": "WHISKY THE FAMOUS GROSE 0.75L.", "precio_unidad": 14.55, "cantidad_caja": 1, "precio_caja": 14.55 },
-        { "descripcion": "WHISKY THE FAMOUS GROSE 1L.", "precio_unidad": 19.65, "cantidad_caja": 1, "precio_caja": 19.65 },
-        { "descripcion": "WHISKY THE MACALLAN TRIPLE CASK 1L.", "precio_unidad": 199.00, "cantidad_caja": 1, "precio_caja": 199.00 }
+        {
+          "descripcion": "WHISKY BLACK LABEL 0.75L.",
+          "precio_unidad": 35.8,
+          "cantidad_caja": 1,
+          "precio_caja": 35.8,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Johnnie Walker",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY BLACK & WHITE 0.75L.",
+          "precio_unidad": 14.6,
+          "cantidad_caja": 1,
+          "precio_caja": 14.6,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Black & White",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY BLACK & WHITE PROMO 1L.",
+          "precio_unidad": 17.59,
+          "cantidad_caja": 1,
+          "precio_caja": 17.59,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Black & White",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY BUCHANAN'S 12 AÑOS PROMO 0.75L.",
+          "precio_unidad": 36.99,
+          "cantidad_caja": 1,
+          "precio_caja": 36.99,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Buchanan's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY BUCHANAN'S 18 AÑOS 0.75L.",
+          "precio_unidad": 111,
+          "cantidad_caja": 1,
+          "precio_caja": 111,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Buchanan's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY CATTOS PROMO 1L",
+          "precio_unidad": 19.95,
+          "cantidad_caja": 1,
+          "precio_caja": 19.95,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Catto's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY CHIVAS REGAL 12 AÑOS 0.75L.",
+          "precio_unidad": 40,
+          "cantidad_caja": 1,
+          "precio_caja": 40,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Chivas Regal",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY DEWAR'S 12 AÑOS 0.75L.",
+          "precio_unidad": 35.25,
+          "cantidad_caja": 1,
+          "precio_caja": 35.25,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Dewar's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY GOLDEN GLEN 0.70L.",
+          "precio_unidad": 16,
+          "cantidad_caja": 2,
+          "precio_caja": 32,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Golden Glen",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY GRANTS TRIPLE WOOD 12 AÑOS 0.75L.",
+          "precio_unidad": 31.75,
+          "cantidad_caja": 1,
+          "precio_caja": 31.75,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Grant's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY GRANTS TRIPLE WOOD 8 AÑOS 0.75L.",
+          "precio_unidad": 18.75,
+          "cantidad_caja": 1,
+          "precio_caja": 18.75,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Grant's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY MACALLAN SHERRY",
+          "precio_unidad": 220,
+          "cantidad_caja": 1,
+          "precio_caja": 220,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "The Macallan",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY OLD PARR 12 AÑOS 0.75L.",
+          "precio_unidad": 31.85,
+          "cantidad_caja": 1,
+          "precio_caja": 31.85,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Old Parr",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY OLD PARR SILVER 0.75L.",
+          "precio_unidad": 25,
+          "cantidad_caja": 1,
+          "precio_caja": 25,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Old Parr",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY SIR ALBERT 0.70L.",
+          "precio_unidad": 12.25,
+          "cantidad_caja": 1,
+          "precio_caja": 12.25,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Sir Albert",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY THE FAMOUS GROSE 0.75L.",
+          "precio_unidad": 14.55,
+          "cantidad_caja": 1,
+          "precio_caja": 14.55,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "The Famous Grouse",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY THE FAMOUS GROSE 1L.",
+          "precio_unidad": 19.65,
+          "cantidad_caja": 1,
+          "precio_caja": 19.65,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "The Famous Grouse",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WHISKY THE MACALLAN TRIPLE CASK 1L.",
+          "precio_unidad": 199,
+          "cantidad_caja": 1,
+          "precio_caja": 199,
+          "tipo_producto": "whisky",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "The Macallan",
+          "es_puro": true
+        }
       ]
     },
     {
-      "categoria": "CAFÉ Y HARINA",
+      "categoria": "LICORES DE WHISKY",
       "productos": [
-        { "descripcion": "CAFÉ 5.0 200 GR", "precio_unidad": 2.74, "cantidad_caja": 20, "precio_caja": 54.80 },
-        { "descripcion": "CAFÉ LA PROTECTORA 200GR", "precio_unidad": 0.00, "cantidad_caja": 20, "precio_caja": 0.00 },
-        { "descripcion": "TABASCO 60CC", "precio_unidad": 7.45, "cantidad_caja": 1, "precio_caja": 7.45 },
-        { "descripcion": "TABASCO 150ML", "precio_unidad": 13.35, "cantidad_caja": 1, "precio_caja": 13.35 }
+        {
+          "descripcion": "COUNTRY CLUB 0.70L.",
+          "precio_unidad": 6.13,
+          "cantidad_caja": 12,
+          "precio_caja": 73.56,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Country Club",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ELITE 0.70L PROMO OBSEQUIO 1 CAJA 7UP",
+          "precio_unidad": 3.99,
+          "cantidad_caja": 12,
+          "precio_caja": 47.88,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Elite",
+          "es_puro": false
+        },
+        {
+          "descripcion": "GOLD MEMBER 0.70L.",
+          "precio_unidad": 7.09,
+          "cantidad_caja": 12,
+          "precio_caja": 85.08,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Gold Member",
+          "es_puro": false
+        },
+        {
+          "descripcion": "GRAN LORD 1L.",
+          "precio_unidad": 5.25,
+          "cantidad_caja": 12,
+          "precio_caja": 63,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Gran Lord",
+          "es_puro": false
+        },
+        {
+          "descripcion": "GRAN LORD 035L.",
+          "precio_unidad": 1.8,
+          "cantidad_caja": 24,
+          "precio_caja": 43.2,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Gran Lord",
+          "es_puro": false
+        },
+        {
+          "descripcion": "HIGHCLASS 0.70L.",
+          "precio_unidad": 5.6,
+          "cantidad_caja": 12,
+          "precio_caja": 67.2,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Highclass",
+          "es_puro": false
+        },
+        {
+          "descripcion": "HUNTER 0.70L.",
+          "precio_unidad": 4.16,
+          "cantidad_caja": 12,
+          "precio_caja": 49.92,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Hunter",
+          "es_puro": false
+        },
+        {
+          "descripcion": "JHON MASTER 0.70L.",
+          "precio_unidad": 4.22,
+          "cantidad_caja": 12,
+          "precio_caja": 50.64,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Jhon Master",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MANAGERS 0,70L.",
+          "precio_unidad": 5.76,
+          "cantidad_caja": 12,
+          "precio_caja": 69.12,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Managers",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MANAGERS 1 L.",
+          "precio_unidad": 7.1,
+          "cantidad_caja": 12,
+          "precio_caja": 85.2,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Managers",
+          "es_puro": false
+        },
+        {
+          "descripcion": "OLD 63 0.70L.",
+          "precio_unidad": 9.44,
+          "cantidad_caja": 12,
+          "precio_caja": 113.28,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Old 63",
+          "es_puro": false
+        },
+        {
+          "descripcion": "OLD LABEL 0.70L.",
+          "precio_unidad": 5.6,
+          "cantidad_caja": 12,
+          "precio_caja": 67.2,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Old Label",
+          "es_puro": false
+        },
+        {
+          "descripcion": "OLD TRAFFORD 0.70L.",
+          "precio_unidad": 4.82,
+          "cantidad_caja": 12,
+          "precio_caja": 57.84,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Old Trafford",
+          "es_puro": false
+        },
+        {
+          "descripcion": "PRESIDENT 0.70L.",
+          "precio_unidad": 5.6,
+          "cantidad_caja": 12,
+          "precio_caja": 78.72,
+          "tipo_producto": "licor_de_whisky",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "President",
+          "es_puro": false
+        }
       ]
     },
     {
-      "categoria": "FREEGEELS",
+      "categoria": "LICORES DE BRANDY",
       "productos": [
-        { "descripcion": "CARAMELOS FREEGEELS MENTA Y EUCALIPTO", "precio_unidad": 0.21, "cantidad_caja": 12, "precio_caja": 2.52 }
+        {
+          "descripcion": "CAVA 0.70L.",
+          "precio_unidad": 16.43,
+          "cantidad_caja": 12,
+          "precio_caja": 197.16,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Cava",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CAVA 0.35L.",
+          "precio_unidad": 10.3,
+          "cantidad_caja": 24,
+          "precio_caja": 247.2,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Cava",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CHEMINEAUD 0.35L.",
+          "precio_unidad": 2.68,
+          "cantidad_caja": 24,
+          "precio_caja": 64.32,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Chemineaud",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CHEMINEAUD 0.70L.",
+          "precio_unidad": 4.99,
+          "cantidad_caja": 12,
+          "precio_caja": 59.88,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Chemineaud",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CHEMINEAUD V.S.O.P. 0,70L.",
+          "precio_unidad": 6.6,
+          "cantidad_caja": 12,
+          "precio_caja": 79.2,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Chemineaud",
+          "es_puro": false
+        },
+        {
+          "descripcion": "DON DIEGO 0.35L.",
+          "precio_unidad": 2.71,
+          "cantidad_caja": 24,
+          "precio_caja": 65.04,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Don Diego",
+          "es_puro": false
+        },
+        {
+          "descripcion": "DON DIEGO 0.70L.",
+          "precio_unidad": 4.2,
+          "cantidad_caja": 12,
+          "precio_caja": 50.4,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Don Diego",
+          "es_puro": false
+        },
+        {
+          "descripcion": "DON DIEGO 1L.",
+          "precio_unidad": 5.3,
+          "cantidad_caja": 12,
+          "precio_caja": 63.6,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Don Diego",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LABRADOR 0.35L.",
+          "precio_unidad": 2.62,
+          "cantidad_caja": 24,
+          "precio_caja": 62.88,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Labrador",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LABRADOR 0.70L.",
+          "precio_unidad": 4.22,
+          "cantidad_caja": 12,
+          "precio_caja": 50.64,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Labrador",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LABRADOR 1L.",
+          "precio_unidad": 5.25,
+          "cantidad_caja": 12,
+          "precio_caja": 63,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Labrador",
+          "es_puro": false
+        },
+        {
+          "descripcion": "PEDRO I 0.70L.",
+          "precio_unidad": 3.3,
+          "cantidad_caja": 12,
+          "precio_caja": 39.6,
+          "tipo_producto": "licor_de_brandy",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Pedro I",
+          "es_puro": false
+        }
       ]
     },
     {
-      "categoria": "PRODUCTOS NUEVOS",
+      "categoria": "AGUARDIENTES",
       "productos": [
-        { "descripcion": "TAMUNAGUE MACERADO COCUY 1L", "precio_unidad": 3.00, "cantidad_caja": 12, "precio_caja": 36.00 },
-        { "descripcion": "TAMUNAGUE MACERADO COCUY 0350", "precio_unidad": 1.52, "cantidad_caja": 24, "precio_caja": 36.48 },
-        { "descripcion": "TAMUNANGUE CLARITO COCUY 1L", "precio_unidad": 3.00, "cantidad_caja": 12, "precio_caja": 36.00 },
-        { "descripcion": "TAMUNANGUE CLARITO COCUY 0350", "precio_unidad": 1.52, "cantidad_caja": 24, "precio_caja": 36.48 }
+        {
+          "descripcion": "ANTIOQUEÑO ANISADO / SIN AZUCAR 0.75L.",
+          "precio_unidad": 4.9,
+          "cantidad_caja": 12,
+          "precio_caja": 58.8,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Antioqueño",
+          "es_puro": true
+        },
+        {
+          "descripcion": "ANTIOQUEÑO PREMIUM",
+          "precio_unidad": 9.98,
+          "cantidad_caja": 6,
+          "precio_caja": 59.88,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Antioqueño",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CALICANTO 30° 0.70L.",
+          "precio_unidad": 2.49,
+          "cantidad_caja": 12,
+          "precio_caja": 29.88,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Calicanto",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CALICANTO 30° 1L.",
+          "precio_unidad": 3.85,
+          "cantidad_caja": 12,
+          "precio_caja": 46.2,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Calicanto",
+          "es_puro": true
+        },
+        {
+          "descripcion": "DON TICO ANISADO 0.35L.",
+          "precio_unidad": 1.26,
+          "cantidad_caja": 24,
+          "precio_caja": 30.24,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Don Tico",
+          "es_puro": true
+        },
+        {
+          "descripcion": "DON TICO ANISADO 1.20L.",
+          "precio_unidad": 2.94,
+          "cantidad_caja": 12,
+          "precio_caja": 35.28,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1.20L",
+          "marca": "Don Tico",
+          "es_puro": true
+        },
+        {
+          "descripcion": "DON TICO ANISADO 1L.",
+          "precio_unidad": 2.52,
+          "cantidad_caja": 12,
+          "precio_caja": 30.24,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Don Tico",
+          "es_puro": true
+        },
+        {
+          "descripcion": "DON TICO ESPECIAL 0.70L.",
+          "precio_unidad": 4.16,
+          "cantidad_caja": 12,
+          "precio_caja": 49.92,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Don Tico",
+          "es_puro": true
+        },
+        {
+          "descripcion": "EL CHAMA 0.35L.",
+          "precio_unidad": 2.45,
+          "cantidad_caja": 24,
+          "precio_caja": 58.8,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "El Chama",
+          "es_puro": true
+        },
+        {
+          "descripcion": "EL CHAMA 1L.",
+          "precio_unidad": 4.52,
+          "cantidad_caja": 12,
+          "precio_caja": 54.24,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "El Chama",
+          "es_puro": true
+        },
+        {
+          "descripcion": "EL RECORD ANISADO 1L",
+          "precio_unidad": 2.74,
+          "cantidad_caja": 12,
+          "precio_caja": 32.88,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "El Record",
+          "es_puro": true
+        },
+        {
+          "descripcion": "EL RECORD BLANCO 1L.",
+          "precio_unidad": 2.52,
+          "cantidad_caja": 12,
+          "precio_caja": 30.24,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "El Record",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LA PLATERA 0.35L.",
+          "precio_unidad": 2.72,
+          "cantidad_caja": 24,
+          "precio_caja": 65.28,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "La Platera",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LA PLATERA 1L.",
+          "precio_unidad": 4.36,
+          "cantidad_caja": 12,
+          "precio_caja": 52.32,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "La Platera",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LA PLATERA 1L. PROMO 4 CAJAS OBSQ. 1 BOT",
+          "precio_unidad": 4.25,
+          "cantidad_caja": 48,
+          "precio_caja": 204,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "La Platera",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LOMA ALTA 1L",
+          "precio_unidad": 3.65,
+          "cantidad_caja": 12,
+          "precio_caja": 43.8,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Loma Alta",
+          "es_puro": true
+        },
+        {
+          "descripcion": "NEVADO 0.35L.",
+          "precio_unidad": 1.9,
+          "cantidad_caja": 24,
+          "precio_caja": 45.6,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Nevado",
+          "es_puro": true
+        },
+        {
+          "descripcion": "NEVADO 0.70L",
+          "precio_unidad": 2.78,
+          "cantidad_caja": 12,
+          "precio_caja": 33.36,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Nevado",
+          "es_puro": true
+        },
+        {
+          "descripcion": "NEVADO 1L.",
+          "precio_unidad": 3.95,
+          "cantidad_caja": 12,
+          "precio_caja": 47.4,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Nevado",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TAWALA 32° ANISADO 1L.",
+          "precio_unidad": 2.62,
+          "cantidad_caja": 12,
+          "precio_caja": 31.44,
+          "tipo_producto": "aguardiente",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Tawala",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "ANIS",
+      "productos": [
+        {
+          "descripcion": "ANIS BANDERA",
+          "precio_unidad": 5.16,
+          "cantidad_caja": 12,
+          "precio_caja": 61.92,
+          "tipo_producto": "anis",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Bandera",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CARTUJO 0.35L.",
+          "precio_unidad": 3.15,
+          "cantidad_caja": 24,
+          "precio_caja": 75.6,
+          "tipo_producto": "anis",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Cartujo",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CARTUJO 1L",
+          "precio_unidad": 6.33,
+          "cantidad_caja": 12,
+          "precio_caja": 75.96,
+          "tipo_producto": "anis",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Cartujo",
+          "es_puro": true
+        },
+        {
+          "descripcion": "RUMBERO NATURAL - AZUL 1L",
+          "precio_unidad": 4.16,
+          "cantidad_caja": 12,
+          "precio_caja": 49.92,
+          "tipo_producto": "anis",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Rumbero",
+          "es_puro": true
+        },
+        {
+          "descripcion": "SIN RODEO 1L.",
+          "precio_unidad": 3.91,
+          "cantidad_caja": 12,
+          "precio_caja": 46.92,
+          "tipo_producto": "anis",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Sin Rodeo",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "COCUY",
+      "productos": [
+        {
+          "descripcion": "DON EIAS COCUY DE PENCA REPOSADO 1L.",
+          "precio_unidad": 2.39,
+          "cantidad_caja": 12,
+          "precio_caja": 28.68,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Don Elías",
+          "es_puro": true
+        },
+        {
+          "descripcion": "DON ELIAS COCUY DE PENCA BLANCO 1L.",
+          "precio_unidad": 2.39,
+          "cantidad_caja": 12,
+          "precio_caja": 28.68,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Don Elías",
+          "es_puro": true
+        },
+        {
+          "descripcion": "COCUY LEAL 40 GRADOS 0.35L.",
+          "precio_unidad": 1.85,
+          "cantidad_caja": 24,
+          "precio_caja": 44.4,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Leal",
+          "es_puro": true
+        },
+        {
+          "descripcion": "COCUY LEAL 40 GRADOS 1L.",
+          "precio_unidad": 3.79,
+          "cantidad_caja": 12,
+          "precio_caja": 45.48,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Leal",
+          "es_puro": true
+        },
+        {
+          "descripcion": "COCUY LEAL 46 GRADOS 1L.",
+          "precio_unidad": 4,
+          "cantidad_caja": 12,
+          "precio_caja": 48,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Leal",
+          "es_puro": true
+        },
+        {
+          "descripcion": "COCUY EL JIRAJARA 1L.",
+          "precio_unidad": 3.1,
+          "cantidad_caja": 12,
+          "precio_caja": 37.2,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "El Jirajara",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TAMUNAGUE MACERADO COCUY 1L",
+          "precio_unidad": 3,
+          "cantidad_caja": 12,
+          "precio_caja": 36,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Tamunangue",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TAMUNAGUE MACERADO COCUY 0350",
+          "precio_unidad": 1.52,
+          "cantidad_caja": 24,
+          "precio_caja": 36.48,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Tamunangue",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TAMUNANGUE CLARITO COCUY 1L",
+          "precio_unidad": 3,
+          "cantidad_caja": 12,
+          "precio_caja": 36,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Tamunangue",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TAMUNANGUE CLARITO COCUY 0350",
+          "precio_unidad": 1.52,
+          "cantidad_caja": 24,
+          "precio_caja": 36.48,
+          "tipo_producto": "cocuy",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Tamunangue",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "VINOS",
+      "productos": [
+        {
+          "descripcion": "VINO DULCE KOSHER CALIFORNIANO 0.70L.",
+          "precio_unidad": 19.99,
+          "cantidad_caja": 1,
+          "precio_caja": 19.99,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Kosher",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO BARROCO 0.75L.",
+          "precio_unidad": 7.33,
+          "cantidad_caja": 12,
+          "precio_caja": 87.96,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Barroco",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO CASTEL GANDOLFO TINTO BLANCO 0.70L",
+          "precio_unidad": 4.65,
+          "cantidad_caja": 12,
+          "precio_caja": 55.8,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Castel Gandolfo",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO DILEMA C/ S. - MALBEC - CHARDONNAY 0.75L",
+          "precio_unidad": 7.35,
+          "cantidad_caja": 6,
+          "precio_caja": 44.1,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Dilema",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO VINO CATAME",
+          "precio_unidad": 14,
+          "cantidad_caja": 6,
+          "precio_caja": 84,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Catame",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO GRAN SANSON 0.75L.",
+          "precio_unidad": 15.5,
+          "cantidad_caja": 12,
+          "precio_caja": 186,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Gran Sansón",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO LA SAGRADA FAMILIA TINTO - BLANCO 0.70",
+          "precio_unidad": 6.55,
+          "cantidad_caja": 12,
+          "precio_caja": 78.6,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "La Sagrada Familia",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO LA VINOTINTO ESPAÑOL 0.75L.",
+          "precio_unidad": 6.99,
+          "cantidad_caja": 6,
+          "precio_caja": 41.94,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "La Vinotinto",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO ROSARIO CABERNET S. MERLOT 0.75L.",
+          "precio_unidad": 8.5,
+          "cantidad_caja": 6,
+          "precio_caja": 51,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Rosario",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO SERA MERLOT TINTO 0.75L.",
+          "precio_unidad": 10,
+          "cantidad_caja": 6,
+          "precio_caja": 60,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Sera",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO TALAMANCA 0.75L.",
+          "precio_unidad": 8.75,
+          "cantidad_caja": 6,
+          "precio_caja": 52.5,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Talamanca",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO TINI BLANCO - TINTO 0.75L.",
+          "precio_unidad": 8.7,
+          "cantidad_caja": 6,
+          "precio_caja": 52.2,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Tini",
+          "es_puro": true
+        },
+        {
+          "descripcion": "VINO LICENCIOSO CABERNET S.",
+          "precio_unidad": 10.83,
+          "cantidad_caja": 6,
+          "precio_caja": 64.98,
+          "tipo_producto": "vino",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Licencioso",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "SANGRIAS",
+      "productos": [
+        {
+          "descripcion": "CAROREÑA TINTA-BLANCA-ROSADA-TORONJA 1.75L.",
+          "precio_unidad": 7.65,
+          "cantidad_caja": 6,
+          "precio_caja": 45.9,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Caroreña",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ATREVIDA TINTA 1.75L",
+          "precio_unidad": 3.8,
+          "cantidad_caja": 6,
+          "precio_caja": 22.8,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Atrevida",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CARIBEÑA TINTA Y BLANCA 1,75L.",
+          "precio_unidad": 4.78,
+          "cantidad_caja": 6,
+          "precio_caja": 28.68,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Caribeña",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CAROREÑA VERANO LATA TINTA- BLANCA 250ML.",
+          "precio_unidad": 1.55,
+          "cantidad_caja": 12,
+          "precio_caja": 18.6,
+          "tipo_producto": "sangria",
+          "envase": "lata",
+          "tamano": "250ml",
+          "marca": "Caroreña",
+          "es_puro": false
+        },
+        {
+          "descripcion": "DON JULIAN 1.750L.",
+          "precio_unidad": 6.28,
+          "cantidad_caja": 6,
+          "precio_caja": 37.68,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Don Julián",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LA DIOSA TINTA - DORADA 11° 1.75L.",
+          "precio_unidad": 4.9,
+          "cantidad_caja": 6,
+          "precio_caja": 29.4,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "La Diosa",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LA MAL CRIADA 1.75L.",
+          "precio_unidad": 4.5,
+          "cantidad_caja": 6,
+          "precio_caja": 27,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "La Mal Criada",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LA QUE MANDA TINTA-ROSADA-BLANCA 1.75L.",
+          "precio_unidad": 5,
+          "cantidad_caja": 6,
+          "precio_caja": 30,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "La Que Manda",
+          "es_puro": false
+        },
+        {
+          "descripcion": "LA TOXICA MANZANA - TINTA ROSADA 1.75L.",
+          "precio_unidad": 3.9,
+          "cantidad_caja": 6,
+          "precio_caja": 23.4,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "La Tóxica",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MAL PORTADA LATA TINTA-ROSA- BLANCA 250ML",
+          "precio_unidad": 1.38,
+          "cantidad_caja": 24,
+          "precio_caja": 33.12,
+          "tipo_producto": "sangria",
+          "envase": "lata",
+          "tamano": "250ml",
+          "marca": "Mal Portada",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MAL PORTADA TINTA - BLANCA - ROSADA 1.75L.",
+          "precio_unidad": 4.8,
+          "cantidad_caja": 6,
+          "precio_caja": 28.8,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Mal Portada",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MONUMENTAL 1.75L PROMO 4 CAJAS",
+          "precio_unidad": 3.9,
+          "cantidad_caja": 24,
+          "precio_caja": 93.6,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Monumental",
+          "es_puro": false
+        },
+        {
+          "descripcion": "MONUMENTAL 1.75L.",
+          "precio_unidad": 4,
+          "cantidad_caja": 6,
+          "precio_caja": 24,
+          "tipo_producto": "sangria",
+          "envase": "botella",
+          "tamano": "1.75L",
+          "marca": "Monumental",
+          "es_puro": false
+        }
+      ]
+    },
+    {
+      "categoria": "ESPUMANTE",
+      "productos": [
+        {
+          "descripcion": "ALEXANDER DEMI-SEC 0.75L",
+          "precio_unidad": 8.8,
+          "cantidad_caja": 12,
+          "precio_caja": 105.6,
+          "tipo_producto": "espumante",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Alexander",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LA ESPAÑOLA MANZANA 0.75L.",
+          "precio_unidad": 8,
+          "cantidad_caja": 12,
+          "precio_caja": 96,
+          "tipo_producto": "espumante",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "La Española",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TENTACION DE MANZANA",
+          "precio_unidad": 6.62,
+          "cantidad_caja": 12,
+          "precio_caja": 79.44,
+          "tipo_producto": "espumante",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Tentación",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "VODKA",
+      "productos": [
+        {
+          "descripcion": "ABSOLUT 0.75L.",
+          "precio_unidad": 19.25,
+          "cantidad_caja": 1,
+          "precio_caja": 19.25,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Absolut",
+          "es_puro": true
+        },
+        {
+          "descripcion": "BAJO 0: COCO - MANZANA - GUARANA- 0.70L.",
+          "precio_unidad": 6.07,
+          "cantidad_caja": 12,
+          "precio_caja": 72.84,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Bajo 0",
+          "es_puro": false
+        },
+        {
+          "descripcion": "BAJO 0: FRUTAS SALVAJES - MARACUYA 0.70L.",
+          "precio_unidad": 6.07,
+          "cantidad_caja": 12,
+          "precio_caja": 72.84,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Bajo 0",
+          "es_puro": false
+        },
+        {
+          "descripcion": "FINLANDIA 0.75L.",
+          "precio_unidad": 17.5,
+          "cantidad_caja": 1,
+          "precio_caja": 17.5,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Finlandia",
+          "es_puro": true
+        },
+        {
+          "descripcion": "GORDON'S: NATURAL-UVA-LIMON-CRANBERRY-PARCHIT",
+          "precio_unidad": 10.98,
+          "cantidad_caja": 12,
+          "precio_caja": 131.76,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Gordon's",
+          "es_puro": false
+        },
+        {
+          "descripcion": "RELATIVE 0.70L.",
+          "precio_unidad": 5.5,
+          "cantidad_caja": 1,
+          "precio_caja": 5.5,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Relative",
+          "es_puro": true
+        },
+        {
+          "descripcion": "SONNEMA 0.70L.",
+          "precio_unidad": 8.9,
+          "cantidad_caja": 6,
+          "precio_caja": 53.4,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Sonnema",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WIMBLEDON 0.70L.",
+          "precio_unidad": 4,
+          "cantidad_caja": 12,
+          "precio_caja": 48,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Wimbledon",
+          "es_puro": true
+        },
+        {
+          "descripcion": "STOLICHNAYA RUSSIAN VODKA 0.75L.",
+          "precio_unidad": 25.5,
+          "cantidad_caja": 6,
+          "precio_caja": 153,
+          "tipo_producto": "vodka",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Stolichnaya",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "GINEBRAS",
+      "productos": [
+        {
+          "descripcion": "GORDON'S 0,70L.",
+          "precio_unidad": 10.98,
+          "cantidad_caja": 12,
+          "precio_caja": 131.76,
+          "tipo_producto": "ginebra",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Gordon's",
+          "es_puro": true
+        },
+        {
+          "descripcion": "OLD TOM 035L.",
+          "precio_unidad": 6.32,
+          "cantidad_caja": 24,
+          "precio_caja": 151.68,
+          "tipo_producto": "ginebra",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Old Tom",
+          "es_puro": true
+        },
+        {
+          "descripcion": "OLD TOM 1L.",
+          "precio_unidad": 12.9,
+          "cantidad_caja": 12,
+          "precio_caja": 154.8,
+          "tipo_producto": "ginebra",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Old Tom",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TANQUERAY 0,75L.",
+          "precio_unidad": 33.69,
+          "cantidad_caja": 1,
+          "precio_caja": 33.69,
+          "tipo_producto": "ginebra",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Tanqueray",
+          "es_puro": true
+        },
+        {
+          "descripcion": "WELLINGTON 0.70L.",
+          "precio_unidad": 9.9,
+          "cantidad_caja": 1,
+          "precio_caja": 9.9,
+          "tipo_producto": "ginebra",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Wellington",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "TEQUILAS",
+      "productos": [
+        {
+          "descripcion": "EL JIMADOR REPOSADO PROMOCION 0.75L",
+          "precio_unidad": 35,
+          "cantidad_caja": 1,
+          "precio_caja": 35,
+          "tipo_producto": "tequila",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "El Jimador",
+          "es_puro": true
+        },
+        {
+          "descripcion": "HERENCIA DE PLATA BLANCO 0.75L.",
+          "precio_unidad": 64,
+          "cantidad_caja": 1,
+          "precio_caja": 64,
+          "tipo_producto": "tequila",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Herencia de Plata",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TEQUILA LOS CORRALES 0.75L.",
+          "precio_unidad": 13.7,
+          "cantidad_caja": 6,
+          "precio_caja": 82.2,
+          "tipo_producto": "tequila",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Los Corrales",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TEQUILA CUERVO REPOSADO 1L.",
+          "precio_unidad": 29.55,
+          "cantidad_caja": 6,
+          "precio_caja": 177.3,
+          "tipo_producto": "tequila",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "José Cuervo",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "LICORES DE AGAVE",
+      "productos": [
+        {
+          "descripcion": "CHIAPAS",
+          "precio_unidad": 6.1,
+          "cantidad_caja": 12,
+          "precio_caja": 73.2,
+          "tipo_producto": "licor_de_agave",
+          "envase": "botella",
+          "tamano": "estandar",
+          "marca": "Chiapas",
+          "es_puro": false
+        },
+        {
+          "descripcion": "DEL NORTE BLANCO / REPOSADO 0.70L.",
+          "precio_unidad": 5.68,
+          "cantidad_caja": 12,
+          "precio_caja": 68.16,
+          "tipo_producto": "licor_de_agave",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Del Norte",
+          "es_puro": false
+        }
+      ]
+    },
+    {
+      "categoria": "CREMAS",
+      "productos": [
+        {
+          "descripcion": "CREMA DE RON BARRICA 0.70L.",
+          "precio_unidad": 14.3,
+          "cantidad_caja": 1,
+          "precio_caja": 14.3,
+          "tipo_producto": "crema",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Barrica",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CREMA BAILEYS IRISH 0.75L.",
+          "precio_unidad": 34.75,
+          "cantidad_caja": 1,
+          "precio_caja": 34.75,
+          "tipo_producto": "crema",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Baileys",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CREMA DE AMARULA - VAINILLA - COFFEE 0.75L.",
+          "precio_unidad": 26.5,
+          "cantidad_caja": 1,
+          "precio_caja": 26.5,
+          "tipo_producto": "crema",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Amarula",
+          "es_puro": false
+        },
+        {
+          "descripcion": "ELIODORO GONZALEZ 0.75L.",
+          "precio_unidad": 15.5,
+          "cantidad_caja": 12,
+          "precio_caja": 186,
+          "tipo_producto": "crema",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Eliodoro González",
+          "es_puro": false
+        },
+        {
+          "descripcion": "PONCHE CREMA DON CHUCHO 0.70L.",
+          "precio_unidad": 9.99,
+          "cantidad_caja": 12,
+          "precio_caja": 119.88,
+          "tipo_producto": "crema",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Don Chucho",
+          "es_puro": false
+        },
+        {
+          "descripcion": "PONCHE CREMA NATAL 0.70L.",
+          "precio_unidad": 13.25,
+          "cantidad_caja": 6,
+          "precio_caja": 79.5,
+          "tipo_producto": "crema",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Natal",
+          "es_puro": false
+        }
+      ]
+    },
+    {
+      "categoria": "LICORES DULCES",
+      "productos": [
+        {
+          "descripcion": "ARANSHE LICOR DE NARANJA 0.75L.",
+          "precio_unidad": 7.2,
+          "cantidad_caja": 6,
+          "precio_caja": 43.2,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "0.75L",
+          "marca": "Aranshe",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CANELA RAMILLETE 1L.",
+          "precio_unidad": 5.8,
+          "cantidad_caja": 12,
+          "precio_caja": 69.6,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Ramillete",
+          "es_puro": false
+        },
+        {
+          "descripcion": "FRANGELICO 1L.",
+          "precio_unidad": 48,
+          "cantidad_caja": 1,
+          "precio_caja": 48,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Frangelico",
+          "es_puro": false
+        },
+        {
+          "descripcion": "KAHLUA 1L.",
+          "precio_unidad": 38,
+          "cantidad_caja": 1,
+          "precio_caja": 38,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "1L",
+          "marca": "Kahlúa",
+          "es_puro": false
+        },
+        {
+          "descripcion": "CURACAO AZUL OLIMPIA 0.70L.",
+          "precio_unidad": 9.5,
+          "cantidad_caja": 6,
+          "precio_caja": 57,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Olimpia",
+          "es_puro": false
+        },
+        {
+          "descripcion": "AMARETTO TOSCANA 0.70L.",
+          "precio_unidad": 9.55,
+          "cantidad_caja": 6,
+          "precio_caja": 57.3,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Toscana",
+          "es_puro": false
+        },
+        {
+          "descripcion": "AMARETTO SINFONIA IMPORTADO 0.70L.",
+          "precio_unidad": 18.31,
+          "cantidad_caja": 6,
+          "precio_caja": 109.86,
+          "tipo_producto": "licor_dulce",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Sinfonía",
+          "es_puro": false
+        }
+      ]
+    },
+    {
+      "categoria": "MEZCLADORES",
+      "productos": [
+        {
+          "descripcion": "GRANADINA 0.70L.",
+          "precio_unidad": 9.8,
+          "cantidad_caja": 12,
+          "precio_caja": 117.6,
+          "tipo_producto": "mezclador",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Granadina",
+          "es_puro": false
+        },
+        {
+          "descripcion": "GRANADINA 350ML.",
+          "precio_unidad": 3.98,
+          "cantidad_caja": 1,
+          "precio_caja": 3.98,
+          "tipo_producto": "mezclador",
+          "envase": "botella",
+          "tamano": "0.35L",
+          "marca": "Granadina",
+          "es_puro": false
+        },
+        {
+          "descripcion": "JARABE DE FRESA-GOMA-FRAMBUESA 0.70L.",
+          "precio_unidad": 9.8,
+          "cantidad_caja": 12,
+          "precio_caja": 117.6,
+          "tipo_producto": "mezclador",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Jarabe",
+          "es_puro": false
+        },
+        {
+          "descripcion": "NAIGUATA COCO 0.70L.",
+          "precio_unidad": 6.1,
+          "cantidad_caja": 12,
+          "precio_caja": 73.2,
+          "tipo_producto": "mezclador",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Naiguatá",
+          "es_puro": false
+        },
+        {
+          "descripcion": "COCONIS 0.70L.",
+          "precio_unidad": 4.99,
+          "cantidad_caja": 6,
+          "precio_caja": 29.94,
+          "tipo_producto": "mezclador",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Coconis",
+          "es_puro": false
+        },
+        {
+          "descripcion": "TRIPLE SEC TOSCANA 0.70L.",
+          "precio_unidad": 9.6,
+          "cantidad_caja": 6,
+          "precio_caja": 57.6,
+          "tipo_producto": "mezclador",
+          "envase": "botella",
+          "tamano": "0.70L",
+          "marca": "Toscana",
+          "es_puro": false
+        }
+      ]
+    },
+    {
+      "categoria": "CIGARROS",
+      "productos": [
+        {
+          "descripcion": "BELMONT 10",
+          "precio_unidad": 1.57,
+          "cantidad_caja": 12,
+          "precio_caja": 18.84,
+          "tipo_producto": "cigarro",
+          "envase": "cajetilla",
+          "tamano": "10 unidades",
+          "marca": "Belmont",
+          "es_puro": true
+        },
+        {
+          "descripcion": "BELMONT 20",
+          "precio_unidad": 3.03,
+          "cantidad_caja": 10,
+          "precio_caja": 30.3,
+          "tipo_producto": "cigarro",
+          "envase": "cajetilla",
+          "tamano": "20 unidades",
+          "marca": "Belmont",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LUCKY STRIKE - NOVA - COSMIC",
+          "precio_unidad": 3.47,
+          "cantidad_caja": 10,
+          "precio_caja": 34.7,
+          "tipo_producto": "cigarro",
+          "envase": "cajetilla",
+          "tamano": "estandar",
+          "marca": "Lucky Strike",
+          "es_puro": true
+        },
+        {
+          "descripcion": "LUCKY STRIKE RED",
+          "precio_unidad": 3.21,
+          "cantidad_caja": 10,
+          "precio_caja": 32.1,
+          "tipo_producto": "cigarro",
+          "envase": "cajetilla",
+          "tamano": "estandar",
+          "marca": "Lucky Strike",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CONSUL",
+          "precio_unidad": 1.52,
+          "cantidad_caja": 10,
+          "precio_caja": 15.2,
+          "tipo_producto": "cigarro",
+          "envase": "cajetilla",
+          "tamano": "estandar",
+          "marca": "Consul",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "CHOCOLATES",
+      "productos": [
+        {
+          "descripcion": "CHOCOLATES SUN 100 GR",
+          "precio_unidad": 5.1,
+          "cantidad_caja": 6,
+          "precio_caja": 30.6,
+          "tipo_producto": "chocolate",
+          "envase": "empaque",
+          "tamano": "100gr",
+          "marca": "Sun",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CHOCOLATES EDICION ESPECIAL",
+          "precio_unidad": 5.15,
+          "cantidad_caja": 6,
+          "precio_caja": 30.9,
+          "tipo_producto": "chocolate",
+          "envase": "empaque",
+          "tamano": "estandar",
+          "marca": "Sun",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CHOCOLATE SUN 50 GR",
+          "precio_unidad": 3.15,
+          "cantidad_caja": 6,
+          "precio_caja": 18.9,
+          "tipo_producto": "chocolate",
+          "envase": "empaque",
+          "tamano": "50gr",
+          "marca": "Sun",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "CAFES",
+      "productos": [
+        {
+          "descripcion": "CAFÉ 5.0 200 GR",
+          "precio_unidad": 2.74,
+          "cantidad_caja": 20,
+          "precio_caja": 54.8,
+          "tipo_producto": "cafe",
+          "envase": "empaque",
+          "tamano": "200gr",
+          "marca": "Café 5.0",
+          "es_puro": true
+        },
+        {
+          "descripcion": "CAFÉ LA PROTECTORA 200GR",
+          "precio_unidad": 0,
+          "cantidad_caja": 20,
+          "precio_caja": 0,
+          "tipo_producto": "cafe",
+          "envase": "empaque",
+          "tamano": "200gr",
+          "marca": "La Protectora",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "CONDIMENTOS",
+      "productos": [
+        {
+          "descripcion": "TABASCO 60CC",
+          "precio_unidad": 7.45,
+          "cantidad_caja": 1,
+          "precio_caja": 7.45,
+          "tipo_producto": "condimento",
+          "envase": "botella",
+          "tamano": "60cc",
+          "marca": "Tabasco",
+          "es_puro": true
+        },
+        {
+          "descripcion": "TABASCO 150ML",
+          "precio_unidad": 13.35,
+          "cantidad_caja": 1,
+          "precio_caja": 13.35,
+          "tipo_producto": "condimento",
+          "envase": "botella",
+          "tamano": "150ml",
+          "marca": "Tabasco",
+          "es_puro": true
+        }
+      ]
+    },
+    {
+      "categoria": "CARAMELOS",
+      "productos": [
+        {
+          "descripcion": "CARAMELOS FREEGEELS MENTA Y EUCALIPTO",
+          "precio_unidad": 0.21,
+          "cantidad_caja": 12,
+          "precio_caja": 2.52,
+          "tipo_producto": "caramelo",
+          "envase": "empaque",
+          "tamano": "estandar",
+          "marca": "Freegeels",
+          "es_puro": true
+        }
       ]
     }
   ]

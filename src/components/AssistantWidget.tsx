@@ -188,10 +188,10 @@ function AssistantPanel({
   }, [messages, cart.length]);
 
   const computeTypingDelay = (msg: ChatMessage): number => {
-    if (msg.products && msg.products.length > 0) return 1100;
-    if (msg.quoteSummary) return 950;
-    if (msg.inlineOptions && msg.inlineOptions.length > 0) return 850;
-    return Math.min(1050, Math.max(700, 580 + Math.round(msg.text.length * 2.2)));
+    if (msg.products && msg.products.length > 0) return 550;
+    if (msg.quoteSummary) return 480;
+    if (msg.inlineOptions && msg.inlineOptions.length > 0) return 420;
+    return Math.min(600, Math.max(320, 280 + Math.round(msg.text.length * 1.1)));
   };
 
   const sendQuery = (rawText: string) => {
@@ -210,6 +210,9 @@ function AssistantPanel({
     setIsTyping(true);
 
     const result = processAssistantMessage(clean, cart, context);
+    if (result.botMessage.quoteSummary) {
+      result.botMessage.quoteSummary = buildQuoteSummary(result.updatedCart, quotePrefs);
+    }
     const delayMs = computeTypingDelay(result.botMessage);
 
     if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
@@ -437,7 +440,7 @@ function AssistantPanel({
                   )}
 
                   {msg.products && msg.products.length > 0 && (
-                    <div className="mt-2.5 w-full space-y-1.5 rounded-2xl bg-[#111114] p-1.5 ring-1 ring-white/[0.08]">
+                    <div className="mt-3 flex w-full flex-col gap-3">
                       {msg.products.map((suggestion) => (
                         <AssistantProductCard
                           key={suggestion.item.id}
