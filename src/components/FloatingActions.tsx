@@ -5,24 +5,31 @@ import { Bot } from "lucide-react";
 import AssistantWidget from "./AssistantWidget";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 
+// Interruptor temporal para ocultar el asistente virtual al público sin eliminarlo.
+const ASSISTANT_PUBLIC_ENABLED = false;
+
 export default function FloatingActions() {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [showLauncher, setShowLauncher] = useState(false);
 
   // Muestra el botón del asistente tras un breve retardo consistente con FloatingWhatsApp.
   useEffect(() => {
+    if (!ASSISTANT_PUBLIC_ENABLED) return;
     const timer = setTimeout(() => setShowLauncher(true), 800);
     return () => clearTimeout(timer);
   }, []);
 
-  const handleOpen = useCallback(() => setIsAssistantOpen(true), []);
+  const handleOpen = useCallback(() => {
+    if (!ASSISTANT_PUBLIC_ENABLED) return;
+    setIsAssistantOpen(true);
+  }, []);
   const handleClose = useCallback(() => setIsAssistantOpen(false), []);
 
   return (
     <>
       {!isAssistantOpen && (
         <>
-          {showLauncher && (
+          {ASSISTANT_PUBLIC_ENABLED && showLauncher && (
             <button
               type="button"
               onClick={handleOpen}
@@ -37,11 +44,13 @@ export default function FloatingActions() {
         </>
       )}
 
-      <AssistantWidget
-        isOpen={isAssistantOpen}
-        onOpen={handleOpen}
-        onClose={handleClose}
-      />
+      {ASSISTANT_PUBLIC_ENABLED && (
+        <AssistantWidget
+          isOpen={isAssistantOpen}
+          onOpen={handleOpen}
+          onClose={handleClose}
+        />
+      )}
     </>
   );
 }
